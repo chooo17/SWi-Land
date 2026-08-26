@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "PT Solution Web Infotech — Digital Solutions for Indonesian Business",
+    "description": "We design and build digital products: corporate websites, information systems, mobile apps, and data integration for companies across Indonesia."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "work": "Work",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "Based in Indonesia",
+    "role": "Digital\n& Technology",
+    "company": "Solution Web\nInfotech",
+    "headline": [
+      "Building",
+      "Digital",
+      "Products,",
+      "Systems",
+      "& Data",
+      "Integration."
+    ],
+    "scroll": "Scroll"
+  },
+  "statement": {
+    "quote": "the best solutions come from clean execution.",
+    "body": "We are not just a vendor. We sit with your team, learn how the work actually flows, then build a system people genuinely use — not one that only looks good in a slide deck."
+  },
+  "services": {
+    "label": "Services",
+    "title": "What we do",
+    "items": [
+      {
+        "no": "01",
+        "title": "Websites & Company Profiles",
+        "body": "Corporate sites that load fast, stay easy to manage, and are built to be found."
+      },
+      {
+        "no": "02",
+        "title": "Information Systems",
+        "body": "ERP, inventory, project management, and operational dashboards shaped around your process."
+      },
+      {
+        "no": "03",
+        "title": "Mobile Applications",
+        "body": "Android and iOS apps from a single codebase, wired straight into the systems you already run."
+      },
+      {
+        "no": "04",
+        "title": "Integration & Automation",
+        "body": "Connecting systems that don't talk, removing manual data entry, and scheduling repetitive work."
+      },
+      {
+        "no": "05",
+        "title": "Infrastructure & Cloud",
+        "body": "Server setup, deployment pipelines, backups, and monitoring so the service stays up."
+      },
+      {
+        "no": "06",
+        "title": "Maintenance & Support",
+        "body": "Ongoing support contracts: security updates, fixes, and coaching for your internal team."
+      }
+    ]
+  },
+  "work": {
+    "label": "Work",
+    "title": "Selected projects",
+    "viewAll": "View all projects",
+    "items": [
+      {
+        "name": "Smart Hospital SIMRS",
+        "category": "Hospital Information System",
+        "year": "2026",
+        "image": "smart-hospital-dashboard",
+        "imageAlt": "Smart Hospital SIMRS dashboard: daily visits, inpatient counts, bed status and patient-satisfaction summaries"
+      },
+      {
+        "name": "Project Name Two",
+        "category": "Company Profile",
+        "year": "2025",
+        "image": "",
+        "imageAlt": ""
+      },
+      {
+        "name": "Project Name Three",
+        "category": "Mobile Application",
+        "year": "2025",
+        "image": "",
+        "imageAlt": ""
+      },
+      {
+        "name": "Project Name Four",
+        "category": "Data Integration",
+        "year": "2024",
+        "image": "",
+        "imageAlt": ""
+      }
+    ]
+  },
+  "stats": {
+    "label": "By the numbers",
+    "items": [
+      {
+        "value": 120,
+        "suffix": "+",
+        "label": "Projects delivered"
+      },
+      {
+        "value": 45,
+        "suffix": "+",
+        "label": "Active clients"
+      },
+      {
+        "value": 8,
+        "suffix": " yrs",
+        "label": "Experience"
+      },
+      {
+        "value": 99,
+        "suffix": "%",
+        "label": "Service uptime"
+      }
+    ]
+  },
+  "clients": {
+    "label": "Trusted by"
+  },
+  "cta": {
+    "title": "Got a project?",
+    "body": "Tell us what you need. We reply within one business day.",
+    "button": "Start a conversation"
+  },
+  "footer": {
+    "address": "Office address to follow",
+    "localTime": "Local time",
+    "rights": "All rights reserved.",
+    "social": "Social",
+    "sitemap": "Pages"
+  },
+  "placeholder": {
+    "notice": "Sample content — to be replaced with official SWI material."
+  }
+}

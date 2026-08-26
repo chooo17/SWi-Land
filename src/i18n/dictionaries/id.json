@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "PT Solution Web Infotech — Solusi Digital untuk Bisnis Indonesia",
+    "description": "Kami merancang dan membangun produk digital: website korporat, sistem informasi, aplikasi mobile, dan integrasi data untuk perusahaan di Indonesia."
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "work": "Portofolio",
+    "contact": "Kontak",
+    "menu": "Menu",
+    "close": "Tutup"
+  },
+  "hero": {
+    "eyebrow": "Berbasis di Indonesia",
+    "role": "Digital\n& Teknologi",
+    "company": "Solution Web\nInfotech",
+    "headline": [
+      "Membangun",
+      "Produk",
+      "Digital,",
+      "Sistem",
+      "& Integrasi",
+      "Data."
+    ],
+    "scroll": "Gulir"
+  },
+  "statement": {
+    "quote": "solusi terbaik lahir dari eksekusi yang rapi.",
+    "body": "Kami bukan sekadar vendor. Kami duduk bersama tim Anda, memahami alur kerjanya, lalu membangun sistem yang benar-benar dipakai — bukan yang hanya bagus di presentasi."
+  },
+  "services": {
+    "label": "Layanan",
+    "title": "Apa yang kami kerjakan",
+    "items": [
+      {
+        "no": "01",
+        "title": "Website & Company Profile",
+        "body": "Situs korporat yang cepat, mudah dikelola, dan siap ditemukan mesin pencari."
+      },
+      {
+        "no": "02",
+        "title": "Sistem Informasi",
+        "body": "ERP, sistem inventori, manajemen proyek, dan dashboard operasional sesuai proses bisnis Anda."
+      },
+      {
+        "no": "03",
+        "title": "Aplikasi Mobile",
+        "body": "Aplikasi Android & iOS dari satu basis kode, terhubung langsung ke sistem yang sudah berjalan."
+      },
+      {
+        "no": "04",
+        "title": "Integrasi & Otomasi",
+        "body": "Menyambungkan sistem yang terpisah, menghapus entri data manual, dan menjadwalkan proses berulang."
+      },
+      {
+        "no": "05",
+        "title": "Infrastruktur & Cloud",
+        "body": "Penyiapan server, pipeline deployment, backup, dan pemantauan agar layanan tetap hidup."
+      },
+      {
+        "no": "06",
+        "title": "Pemeliharaan & Dukungan",
+        "body": "Kontrak dukungan berkelanjutan: pembaruan keamanan, perbaikan, dan pendampingan tim internal."
+      }
+    ]
+  },
+  "work": {
+    "label": "Portofolio",
+    "title": "Pekerjaan terpilih",
+    "viewAll": "Lihat semua proyek",
+    "items": [
+      {
+        "name": "Smart Hospital SIMRS",
+        "category": "Sistem Informasi Rumah Sakit",
+        "year": "2026",
+        "image": "smart-hospital-dashboard",
+        "imageAlt": "Dashboard Smart Hospital SIMRS: ringkasan kunjungan harian, rawat inap, status bed, dan kepuasan pasien"
+      },
+      {
+        "name": "Nama Proyek Dua",
+        "category": "Company Profile",
+        "year": "2025",
+        "image": "",
+        "imageAlt": ""
+      },
+      {
+        "name": "Nama Proyek Tiga",
+        "category": "Aplikasi Mobile",
+        "year": "2025",
+        "image": "",
+        "imageAlt": ""
+      },
+      {
+        "name": "Nama Proyek Empat",
+        "category": "Integrasi Data",
+        "year": "2024",
+        "image": "",
+        "imageAlt": ""
+      }
+    ]
+  },
+  "stats": {
+    "label": "Angka",
+    "items": [
+      {
+        "value": 120,
+        "suffix": "+",
+        "label": "Proyek diselesaikan"
+      },
+      {
+        "value": 45,
+        "suffix": "+",
+        "label": "Klien aktif"
+      },
+      {
+        "value": 8,
+        "suffix": " thn",
+        "label": "Pengalaman"
+      },
+      {
+        "value": 99,
+        "suffix": "%",
+        "label": "Uptime layanan"
+      }
+    ]
+  },
+  "clients": {
+    "label": "Dipercaya oleh"
+  },
+  "cta": {
+    "title": "Punya proyek?",
+    "body": "Ceritakan kebutuhan Anda. Kami balas dalam 1×24 jam kerja.",
+    "button": "Mulai obrolan"
+  },
+  "footer": {
+    "address": "Alamat kantor menyusul",
+    "localTime": "Waktu setempat",
+    "rights": "Hak cipta dilindungi.",
+    "social": "Sosial",
+    "sitemap": "Halaman"
+  },
+  "placeholder": {
+    "notice": "Konten contoh — akan diganti dengan materi resmi SWI."
+  }
+}

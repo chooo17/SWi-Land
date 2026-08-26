@@ -1,0 +1,1068 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — PT Solution Web Infotech
+   Brand: #263BAA (biru) · #FFF4D6 (krem) · #FF6615 (oranye)
+------------------------------------------------------------------ */
+
+@theme {
+  --color-brand-blue: #263baa;
+  --color-brand-cream: #fff4d6;
+  --color-brand-orange: #ff6615;
+
+  /* Tints derived from the three brand colours only — no new hues. */
+  --color-blue-900: #16256c;
+  --color-blue-700: #1e2f88;
+  --color-blue-300: #7c88cc;
+  --color-blue-100: #d3d8ef;
+  --color-cream-deep: #f2e4c0;
+  --color-orange-soft: #ff8a4d;
+
+  --font-display: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-swi: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swi-in: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+:root {
+  /* The page gutter and measure cap. Anything that has to line up with body
+     copy reads these rather than restating the clamp. */
+  --shell-pad: clamp(1.25rem, 4vw, 4rem);
+  --shell-max: 110rem;
+
+  --bg: var(--color-brand-cream);
+  --fg: var(--color-brand-blue);
+  --accent: var(--color-brand-orange);
+  --muted: color-mix(in srgb, var(--color-brand-blue) 45%, var(--color-brand-cream));
+  --hairline: color-mix(in srgb, var(--color-brand-blue) 18%, transparent);
+  --watermark: color-mix(in srgb, var(--color-brand-blue) 8%, transparent);
+  --surface: color-mix(in srgb, var(--color-brand-blue) 5%, var(--color-brand-cream));
+}
+
+[data-theme="dark"] {
+  --bg: var(--color-brand-blue);
+  --fg: var(--color-brand-cream);
+  --accent: var(--color-brand-orange);
+  --muted: color-mix(in srgb, var(--color-brand-cream) 55%, var(--color-brand-blue));
+  --hairline: color-mix(in srgb, var(--color-brand-cream) 22%, transparent);
+  --watermark: color-mix(in srgb, var(--color-brand-cream) 9%, transparent);
+  --surface: color-mix(in srgb, var(--color-brand-cream) 6%, var(--color-brand-blue));
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------ */
+
+/* These MUST live in @layer base. Tailwind v4 emits its utilities inside a
+   cascade layer, and unlayered rules beat layered ones regardless of
+   specificity — an unlayered `a { color: inherit }` would silently override
+   every text-colour utility applied to a link. */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Lenis drives the scroll — never let the browser do it too. */
+    scroll-behavior: auto;
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    transition: background-color 0.6s var(--ease-swi), color 0.6s var(--ease-swi);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--color-brand-cream);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Lenis
+------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------
+   Type scale
+
+   One modular scale, every step fluid by the same rule: linear from its
+   minimum at a 390px viewport to its maximum at 1600px, then clamped flat at
+   both ends. The `A + B*vw` form is what makes it linear — a bare `Xvw` passes
+   through the origin instead, so the small end collapses faster than the scale
+   says it should.
+
+   Sizes at 1600px+ : 136 / 84 / 52 / 32 / 18 / 13 px  (~1.62 between headings)
+   Sizes at 390px   :  44 / 32 / 24 / 18 / 15 / 11 px  (ratios compress, as they
+                                                        should on a phone)
+------------------------------------------------------------------ */
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 0.9rem + 7.6vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.t-h1 {
+  font-weight: 600;
+  font-size: clamp(2rem, 0.95rem + 4.3vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.033em;
+}
+
+.t-h2 {
+  font-weight: 600;
+  font-size: clamp(1.5rem, 0.94rem + 2.31vw, 3.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+.t-h3 {
+  font-weight: 600;
+  font-size: clamp(1.125rem, 0.84rem + 1.16vw, 2rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.t-body {
+  font-weight: 500;
+  font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
+  line-height: 1.55;
+  letter-spacing: -0.008em;
+}
+
+/* Was a fixed 0.75rem while every other step was fluid, which broke the
+   hierarchy at both ends of the range. */
+.t-meta {
+  font-weight: 500;
+  font-size: clamp(0.6875rem, 0.65rem + 0.17vw, 0.8125rem);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Measure caps. Line length is a typographic constraint, not a layout one —
+   a 90-character line is unreadable however wide the screen is. */
+.t-body {
+  max-width: 68ch;
+}
+
+/* ------------------------------------------------------------------
+   Layout primitives
+------------------------------------------------------------------ */
+
+/* The measure cap for the page itself. Without it the grid keeps widening on
+   an ultrawide display and every line runs past a readable length. */
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+/* Vertical rhythm, tied to the viewport so a section occupies the same share
+   of the screen on a phone as on a desktop. `svh` rather than `vh`: on mobile
+   the browser chrome collapses on scroll and `vh` jumps by ~15% mid-animation. */
+.section-y {
+  padding-block: clamp(3.5rem, 9svh, 8rem);
+}
+
+.section-y-lg {
+  padding-block: clamp(5rem, 14svh, 12rem);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.75rem);
+}
+
+.hairline {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ------------------------------------------------------------------
+   Muted text
+
+   Deliberately a colour, not an opacity. Anything the reveal engine touches
+   has its `opacity` animated, and an `opacity` utility on the same element
+   would either be overwritten by the tween or overwrite it — so muting that
+   has to survive a reveal is expressed as a tint instead.
+------------------------------------------------------------------ */
+
+.text-muted {
+  color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+.text-muted-strong {
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Motion primitives — the attribute-driven layer
+   Elements start hidden ONLY when JS is available, so no-JS users
+   still see everything.
+------------------------------------------------------------------ */
+
+.js [data-reveal] {
+  will-change: transform, opacity;
+}
+
+.js [data-reveal="fade"]:not([data-revealed]) {
+  opacity: 0;
+}
+
+.js [data-reveal="up"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translate3d(0, 2.5rem, 0);
+}
+
+.js [data-reveal="clip"]:not([data-revealed]) {
+  clip-path: inset(0 0 100% 0);
+}
+
+.js [data-reveal="scale"]:not([data-revealed]) {
+  opacity: 0;
+  transform: scale(1.08);
+}
+
+/* The gooey line reveal hides the whole block: its lines do not exist yet at
+   this point (SplitText has not run), so there is nothing finer to hide.
+   RevealEngine hands visibility back the moment it takes ownership. */
+.js [data-reveal="text"]:not([data-revealed]) {
+  visibility: hidden;
+}
+
+/* The reference's workhorse block reveal — resolves out of a blur. */
+.js [data-reveal="div"]:not([data-revealed]) {
+  opacity: 0;
+  filter: blur(20px);
+  transform: translate3d(0, 1.5rem, 0);
+}
+
+/* Four-direction clip wipes. Held in CSS rather than behind visibility so the
+   element keeps its layout box and never reflows when JS takes over. */
+.js [data-reveal="clip-down"]:not([data-revealed]) {
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+.js [data-reveal="clip-left"]:not([data-revealed]) {
+  clip-path: inset(0% 100% 0% 0%);
+}
+
+.js [data-reveal="clip-right"]:not([data-revealed]) {
+  clip-path: inset(0% 0% 0% 100%);
+}
+
+.js [data-reveal="clip-top"]:not([data-revealed]) {
+  clip-path: inset(100% 0% 0% 0%);
+}
+
+/* Released state. Every hidden rule above is scoped `:not([data-revealed])`,
+   so stamping this attribute — which RevealEngine does the moment a reveal
+   finishes — is enough to retire them. Nothing here forces a value back on,
+   which is what lets an element keep whatever colour or opacity its own
+   classes gave it. */
+.js [data-reveal][data-revealed] {
+  will-change: auto;
+}
+
+/* SplitText's line box. Block layout only — the ink filter needs to overflow
+   its line freely, so nothing here may clip. */
+.split-line {
+  display: block;
+}
+
+/* ------------------------------------------------------------------
+   Sticky section labels
+------------------------------------------------------------------ */
+
+[data-sticky-meta] {
+  position: sticky;
+  top: clamp(5rem, 9vh, 7rem);
+  z-index: 5;
+}
+
+/* ------------------------------------------------------------------
+   Scramble decode
+------------------------------------------------------------------ */
+
+/* The footer wordmark takes the same accent tint while it churns as inline
+   scrambled text does, so the two read as one effect. */
+.footer-mark {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.footer-mark[data-scrambling] {
+  color: var(--accent);
+}
+
+/* Tinted while the glyphs churn, easing back once the word resolves — the
+   `scrambledColor` knob from the component this is ported from. */
+.scramble {
+  transition: color 0.2s ease;
+}
+
+.scramble[data-scrambling] {
+  color: var(--accent);
+}
+
+/* Each character is pinned to the width of its *final* glyph, so swapping in
+   a wider or narrower random one cannot move anything. Centring keeps the
+   substitute sitting where the real glyph will land. */
+.scramble__char {
+  display: inline-block;
+  text-align: center;
+  white-space: pre;
+}
+
+/* Words are the only unbreakable unit. Without this the per-character
+   inline-blocks give the browser a break opportunity between every letter,
+   and a headline wraps mid-word. */
+.scramble__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Link roll — two stacked copies of the same label
+------------------------------------------------------------------ */
+
+.link-roll {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+}
+
+.link-roll__layer {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Parked exactly over the label. `display: none` until JS splits it, so a
+   no-JS visitor never sees the word twice. */
+.link-roll__shadow {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   Tilt cards
+------------------------------------------------------------------ */
+
+[data-tilt="card"] {
+  transform-style: preserve-3d;
+}
+
+/* ------------------------------------------------------------------
+   Works item hover button
+------------------------------------------------------------------ */
+
+[data-works-item="wrap"] {
+  position: relative;
+}
+
+[data-works-item="button"] {
+  position: absolute;
+  left: 50%;
+  bottom: -2.5rem;
+  translate: -50% 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Custom scrollbar
+------------------------------------------------------------------ */
+
+.scrollbar-wrap {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 8000;
+  display: none;
+  width: 0.75rem;
+  height: 100vh;
+  padding: 0.5rem 0.3125rem;
+  pointer-events: none;
+}
+
+.scrollbar-thumb {
+  width: 100%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 35%, transparent);
+}
+
+@media (min-width: 992px) and (hover: hover) {
+  .js .scrollbar-wrap {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Globe
+------------------------------------------------------------------ */
+
+/* `color` is the point colour and `--globe-accent` the lit side; the shader
+   reads both from here so a theme change needs no JS. */
+.globe {
+  color: var(--fg);
+  --globe-accent: var(--accent);
+  touch-action: none;
+  cursor: grab;
+}
+
+.globe:active {
+  cursor: grabbing;
+}
+
+.globe__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.globe--panel {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 26rem;
+}
+
+/* ------------------------------------------------------------------
+   Fluid reveal — a cover the pointer wipes away
+------------------------------------------------------------------ */
+
+/* `color` is the cover's paint: the shader reads it so the cover follows the
+   theme without a second source of truth. */
+.fluid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* `color` is the thin outer wash, `--fluid-accent` the dense core. Both are
+     read by the shader, so a theme switch retints the ink for free. */
+  color: var(--fg);
+  --fluid-accent: var(--accent);
+  --fluid-opacity: 0.34;
+  /* The pointer is tracked on the window, so this layer never needs to catch
+     events — and catching them here would steal clicks and text selection
+     from the hero content stacked above it. */
+  pointer-events: none;
+}
+
+/* The page-wide layer: one canvas, fixed to the viewport, so the trail follows
+   the cursor down the whole document instead of stopping at the first screen.
+
+   z-index 20 puts it over the sections' grounds (10) — the only place it can be
+   seen from, since those grounds are opaque — and well under the navigation
+   (8000), the scrollbar (8000), the cursor (9999) and the preloader (10000),
+   none of which should ever have ink washed across them.
+
+   Half the hero layer's density, because this one crosses body copy rather than
+   sitting behind one headline. */
+.fluid--page {
+  position: fixed;
+  z-index: 20;
+
+  /* Accent for both the wash and the core, rather than `--fg` for the wash.
+     A layer fixed to the viewport has one colour, but the page it crosses
+     alternates two grounds — cream and brand blue — and `--fg` *is* the blue,
+     so on every blue section the ink would be painting itself invisible.
+     Accent is the only colour in the palette that reads against both. */
+  color: var(--accent);
+  --fluid-accent: var(--accent);
+  /* Retuned after the compositing fix. 0.22 was chosen while the ink was being
+     multiplied by its own alpha twice and arriving washed out; once it composed
+     correctly the same number was roughly four times the ink, enough to recolour
+     the footer and wash over the wordmark. */
+  --fluid-opacity: 0.12;
+}
+
+.fluid__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------
+   Crowd band — packed line-art figures at the foot of a section
+------------------------------------------------------------------ */
+
+.crowd-band {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  /* Tall enough that a figure reads as a person rather than as a head clipped
+     at the collar. The bottom row still runs off the edge, which is what makes
+     the band feel like it continues past the frame. */
+  height: clamp(11rem, 28svh, 21rem);
+  pointer-events: none;
+}
+
+.crowd-band svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The asset paints itself in `currentColor`, so the row's colour is the only
+   thing that has to change — no filter, and nothing that could push the figures
+   off the brand palette. Depth is carried by the row's opacity instead. */
+.crowd-band__row {
+  color: var(--crowd-ink, var(--color-brand-blue));
+}
+
+/* On the blue panel the roles swap: cream line work over blue silhouettes. */
+.crowd-band--on-panel {
+  --crowd-ink: var(--color-brand-cream);
+  --crowd-paper: var(--color-brand-blue);
+}
+
+/* ------------------------------------------------------------------
+   Crowd — figures walking behind the statement
+
+   Everything here animates `translate` and `rotate` only. Both are composited
+   properties, so the whole crowd runs off the main thread and costs nothing on
+   the frame budget the scroll effects are already using.
+------------------------------------------------------------------ */
+
+.crowd {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 0;
+  height: clamp(5rem, 11vw, 9rem);
+  overflow: hidden;
+  pointer-events: none;
+  /* A ground line for them to walk along, fading out at both ends so the row
+     has no hard edge. */
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.crowd__walker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform-origin: bottom center;
+  scale: var(--walk-scale);
+  animation: crowd-cross var(--walk-duration) linear var(--walk-delay) infinite;
+  will-change: translate;
+}
+
+.crowd__walker[data-reverse] {
+  animation-name: crowd-cross-back;
+}
+
+/* Figures walking left face left. `scaleX` would fight the `scale` that sets
+   their depth, so the flip rides on `rotate` around the Y axis instead. */
+.crowd__walker[data-reverse] .crowd__bob {
+  transform: rotateY(180deg);
+}
+
+.crowd__bob {
+  animation: crowd-bob calc(var(--walk-stride) / 2) ease-in-out infinite alternate;
+}
+
+.crowd svg {
+  display: block;
+  overflow: visible;
+  fill: color-mix(in srgb, var(--fg) var(--walk-ink), transparent);
+}
+
+.crowd__leg,
+.crowd__arm {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: crowd-swing var(--walk-stride) ease-in-out infinite alternate;
+}
+
+/* Half a stride out of phase, so the opposite limbs are always opposed. */
+.crowd__leg--back,
+.crowd__arm--front {
+  animation-delay: calc(var(--walk-stride) / -2);
+}
+
+.crowd__arm--back,
+.crowd__arm--front {
+  animation-name: crowd-swing-arm;
+}
+
+@keyframes crowd-cross {
+  from {
+    translate: -12vw 0;
+  }
+  to {
+    translate: 112vw 0;
+  }
+}
+
+@keyframes crowd-cross-back {
+  from {
+    translate: 112vw 0;
+  }
+  to {
+    translate: -12vw 0;
+  }
+}
+
+@keyframes crowd-bob {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -3%;
+  }
+}
+
+@keyframes crowd-swing {
+  from {
+    rotate: 22deg;
+  }
+  to {
+    rotate: -22deg;
+  }
+}
+
+/* Arms swing less than legs, or the walk reads as a march. */
+@keyframes crowd-swing-arm {
+  from {
+    rotate: -14deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+
+/* Reduced motion: the crowd stops where it stands rather than disappearing —
+   the figures are part of the composition, not just an animation. */
+@media (prefers-reduced-motion: reduce) {
+  .crowd__walker,
+  .crowd__bob,
+  .crowd__leg,
+  .crowd__arm {
+    animation: none;
+  }
+
+  .crowd__walker {
+    translate: calc(8vw + var(--walk-scale) * 78vw) 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Section morph — the curved join between sections
+------------------------------------------------------------------ */
+
+.section-morph {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  /* The band overlaps its neighbours by a pixel at each edge. Chromium can
+     otherwise expose a compositing seam between the band and the section it
+     abuts while the page is scrolling. */
+  margin-block: -1px;
+  isolation: isolate;
+}
+
+.section-morph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Promotes the band to its own layer so the path redraw does not repaint
+     the sections either side. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* A light catch along the curve, so the edge reads as a surface turning over
+   rather than as a flat colour boundary. */
+.section-morph__sheen {
+  fill: color-mix(in srgb, var(--color-brand-cream) 55%, transparent);
+  opacity: 0.07;
+}
+
+/* ------------------------------------------------------------------
+   Segmented scroll rail — one progress segment per service row
+------------------------------------------------------------------ */
+
+.service-row {
+  position: relative;
+  /* The hairline belongs to the row's own reveal, not to the empty section:
+     before a row arrives there must be nothing on screen but the rail. */
+  border-top: 1px solid transparent;
+  transition: border-color 0.5s var(--ease-swi);
+}
+
+.service-row[data-current],
+.service-row[data-done] {
+  border-top-color: var(--hairline);
+}
+
+/* The wrapper the rail animates. It has to re-establish the grid, since the
+   row's own grid ends at this element. */
+.service-row__content {
+  grid-column: 1 / -1;
+  display: grid;
+  /* No transform any more: the row resolves out of ink rather than rising. */
+  will-change: opacity, filter;
+}
+
+/* One row's slice of the rail. Sits in the padding the list reserves, and
+   spans the row's full height so consecutive slices meet with no seam. */
+.service-row__rail {
+  position: absolute;
+  inset-block: 0;
+  left: calc(clamp(1.25rem, 3vw, 3rem) * -1);
+  width: 2px;
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+/* Scaled rather than resized: `scaleY` is a compositor property, and this is
+   driven every frame by a scrubbed ScrollTrigger. */
+.service-row__fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .service-row__rail {
+    left: calc(clamp(1.25rem, 3vw, 3rem) * -0.6);
+  }
+}
+
+/* The row currently filling lifts out of the list. The number carries the
+   state as well as the row, so the change stays legible on a short row. */
+.service-row__no {
+  color: var(--muted);
+  transition: color 0.45s var(--ease-swi);
+}
+
+.service-row[data-current] .service-row__no,
+.service-row[data-done] .service-row__no {
+  color: var(--accent);
+}
+
+/* ------------------------------------------------------------------
+   Stacked project scroller
+------------------------------------------------------------------ */
+
+.stack {
+  position: relative;
+  z-index: 10;
+}
+
+/* Holds the viewport while the section's own height is scrolled through. */
+.stack__sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+}
+
+/* Matches the shell's content box exactly, so a card's left edge lines up
+   with the section heading above it.
+
+   Height is bounded by the sticky stage rather than by taste: the stack grows
+   *upward* as cards are passed (four cards reach -117px), so the card can take
+   the viewport minus that headroom and no more. */
+.stack__stage {
+  position: relative;
+  width: min(100% - 2 * var(--shell-pad), var(--shell-max) - 2 * var(--shell-pad));
+  height: clamp(22rem, 68svh, 42rem);
+  max-height: calc(100svh - 11rem);
+}
+
+.stack__card {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: clamp(0.75rem, 1.2vw, 1rem);
+  box-shadow:
+    0 4px 8px -4px color-mix(in srgb, var(--color-brand-blue) 22%, transparent),
+    inset 0 -2px 4px -2px color-mix(in srgb, var(--color-brand-blue) 28%, transparent);
+  overflow: hidden;
+  /* The stage is pointer-events:none so the sticky stage never blocks the page;
+     the cards themselves take clicks back. */
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+/* Meta pinned to the top, title and link as one block at the bottom.
+   `space-between` across three children parks the title in the middle, which
+   on a card this tall leaves a void above and below it. */
+.stack__body {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stack__title {
+  margin: 0;
+  margin-top: auto;
+  text-wrap: balance;
+}
+
+.stack__meta {
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0.7;
+}
+
+.stack__link {
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition:
+    opacity 0.4s var(--ease-swi),
+    translate 0.4s var(--ease-swi);
+}
+
+.stack__card[data-active] .stack__link {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* `relative` + `overflow: hidden` so a filled <Image> is clipped to the
+   panel's rounded corners rather than to the card's. */
+.stack__media {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: clamp(0.5rem, 0.8vw, 0.625rem);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+/* A panel holding a shot is only a place to hold it. The tint is dropped
+   because a screenshot brings its own background; the plate exists to give the
+   hatch stand-in something to sit on. */
+.stack__media[data-shot] {
+  background-color: transparent;
+}
+
+/* `contain` inside a filled panel is what makes the card take any picture:
+   whichever of the two dimensions runs out first decides the scale, so a wide
+   desktop capture is drawn wide and a portrait phone capture is drawn tall,
+   both whole and both centred. No frame ratio is written down anywhere, so
+   whatever is dropped into `src/assets/work/` is framed correctly without a
+   rule being changed to suit it.
+
+   Sizing the picture itself instead — `max-width`/`max-height` on an image
+   with its own dimensions — reads as the tidier answer and silently fails
+   here: a percentage maximum needs a parent whose height is definite, and this
+   panel's height is itself a percentage, so a portrait shot overflows the card
+   and is clipped. */
+.stack__shot {
+  object-fit: contain;
+}
+
+/* The stand-in for projects with no shot yet. */
+.stack__hatch {
+  height: 100%;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, currentColor 12%, transparent) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+/* Phones get a taller card and a single column — a 1.12/0.88 split at 360px
+   leaves neither the title nor the image enough room to be worth showing. */
+@media (max-width: 767px) {
+  .stack__stage {
+    height: clamp(28rem, 72svh, 38rem);
+    max-height: calc(100svh - 7rem);
+  }
+
+  .stack__card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* A floor for the hatch stand-in only — a framed shot already has a height
+     of its own, and a minimum would push it off ratio. */
+  .stack__media:not([data-shot]) {
+    min-height: 8rem;
+  }
+}
+
+/* Reduced motion: no stack, no sticky hold — just the cards in a column. */
+.stack[data-static="true"] {
+  height: auto !important;
+}
+
+.stack[data-static="true"] .stack__sticky {
+  position: static;
+  height: auto;
+  padding-block: clamp(2rem, 6svh, 4rem);
+}
+
+.stack[data-static="true"] .stack__stage {
+  display: grid;
+  height: auto;
+  gap: 1.5rem;
+}
+
+.stack[data-static="true"] .stack__card {
+  position: relative;
+  height: clamp(19rem, 46svh, 24rem);
+}
+
+.stack[data-static="true"] .stack__link {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ------------------------------------------------------------------
+   Orbit tiles
+------------------------------------------------------------------ */
+
+/* Tiles are absolutely positioned on an ellipse wider than the viewport on a
+   phone, so the ring has to clip rather than push the page sideways. */
+.orbit {
+  cursor: grab;
+  overflow: clip;
+}
+
+.orbit:active {
+  cursor: grabbing;
+}
+
+.orbit__tile {
+  will-change: transform, filter, opacity;
+}
+
+/* Reduced motion, or no JS: the ring degrades to a plain row of the tiles. */
+.orbit[data-static="true"] {
+  display: flex;
+  flex-wrap: wrap;
+  height: auto;
+  gap: 1.5rem;
+  cursor: auto;
+}
+
+.orbit[data-static="true"] .orbit__tile {
+  position: static;
+  will-change: auto;
+}
+
+/* ------------------------------------------------------------------
+   Cursor
+------------------------------------------------------------------ */
+
+/* The arrowhead itself. GSAP owns `transform` (x/y/rotation/scale), so the
+   anchor offset has to ride on the `translate` property instead — the two
+   compose, and neither can clobber the other. */
+.dcursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  translate: var(--cursor-anchor-x, -50%) var(--cursor-anchor-y, 0%);
+  transition: translate 0.25s var(--ease-swi);
+  will-change: transform;
+}
+
+.dcursor svg {
+  display: block;
+}
+
+/* Hide the native cursor only once ours is actually running — if the effect
+   bails (touch, reduced motion, no fine pointer) the real cursor must stay. */
+.has-directional-cursor,
+.has-directional-cursor * {
+  cursor: none !important;
+}
+
+/* ...except where the native cursor carries meaning the arrow cannot. */
+.has-directional-cursor input,
+.has-directional-cursor textarea,
+.has-directional-cursor select,
+.has-directional-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .dcursor {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion — the whole animation layer switches off
+------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .dcursor {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
