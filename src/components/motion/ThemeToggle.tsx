@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Magnetic from "./Magnetic";
+import { storageGet, storageSet } from "@/lib/storage";
 
 type Mode = "light" | "dark";
 
@@ -9,7 +10,7 @@ export default function ThemeToggle() {
   const [mode, setMode] = useState<Mode>("light");
 
   useEffect(() => {
-    const stored = (localStorage.getItem("swi-theme") as Mode) || "light";
+    const stored = (storageGet("local", "swi-theme") as Mode) || "light";
     setMode(stored);
     document.documentElement.setAttribute("data-theme", stored);
   }, []);
@@ -18,7 +19,7 @@ export default function ThemeToggle() {
     const next: Mode = mode === "light" ? "dark" : "light";
     setMode(next);
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("swi-theme", next);
+    storageSet("local", "swi-theme", next);
     if ("vibrate" in navigator) navigator.vibrate?.(8);
   };
 

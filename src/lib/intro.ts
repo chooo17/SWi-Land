@@ -1,6 +1,7 @@
 "use client";
 
 import { prefersReducedMotion } from "./gsap";
+import { storageGet } from "./storage";
 
 /**
  * The intro gate.
@@ -25,11 +26,7 @@ let waiters: Array<() => void> = [];
 export function introWillPlay(): boolean {
   if (typeof window === "undefined") return false;
   if (prefersReducedMotion()) return false;
-  try {
-    return !sessionStorage.getItem(SEEN_KEY);
-  } catch {
-    return false;
-  }
+  return !storageGet("session", SEEN_KEY);
 }
 
 function isIntroReady(): boolean {

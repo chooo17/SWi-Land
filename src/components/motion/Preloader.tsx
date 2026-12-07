@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { markIntroReady, SEEN_KEY } from "@/lib/intro";
+import { storageGet, storageSet } from "@/lib/storage";
 
 /**
  * First-visit-only preloader: a counter runs 0 → 100 while two panels
@@ -18,7 +19,7 @@ export default function Preloader({ label = "Solution Web Infotech" }: { label?:
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const seen = sessionStorage.getItem(SEEN_KEY);
+    const seen = storageGet("session", SEEN_KEY);
     if (seen || prefersReducedMotion()) {
       document.documentElement.classList.remove("is-loading");
       markIntroReady();
@@ -32,7 +33,7 @@ export default function Preloader({ label = "Solution Web Infotech" }: { label?:
       const value = { n: 0 };
       const tl = gsap.timeline({
         onComplete: () => {
-          sessionStorage.setItem(SEEN_KEY, "1");
+          storageSet("session", SEEN_KEY, "1");
           document.documentElement.classList.remove("is-loading");
           setActive(false);
           markIntroReady();
