@@ -92,7 +92,10 @@ export default function StackedProjects({
     const setters = cards.map((card) => ({
       card,
       y: gsap.quickSetter(card, "y", "px"),
-      scale: gsap.quickSetter(card, "scale"),
+      // scaleX/scaleY rather than the `scale` shorthand: GSAP cannot reset the
+      // shorthand when this effect reverts and warns on every card.
+      scaleX: gsap.quickSetter(card, "scaleX"),
+      scaleY: gsap.quickSetter(card, "scaleY"),
       opacity: gsap.quickSetter(card, "opacity"),
     }));
 
@@ -107,7 +110,7 @@ export default function StackedProjects({
       // active card at all, and the call-to-action blinks out.
       const activeIndex = gsap.utils.clamp(0, count - 1, Math.round(phase));
 
-      setters.forEach(({ card, y, scale, opacity }, index) => {
+      setters.forEach(({ card, y, scaleX, scaleY, opacity }, index) => {
         const passed = index < baseIndex;
         const isBase = index === baseIndex;
         const isIncoming = index === baseIndex + 1 && baseIndex < count - 1;
@@ -137,7 +140,9 @@ export default function StackedProjects({
         }
 
         y(offset);
-        scale(passed || isBase ? 1 - depth * DEPTH_SCALE : 0.985);
+        const s = passed || isBase ? 1 - depth * DEPTH_SCALE : 0.985;
+        scaleX(s);
+        scaleY(s);
         opacity(index > baseIndex + 1 ? 0 : 1);
         card.style.zIndex = String(zIndex);
 

@@ -60,6 +60,9 @@ export async function generateMetadata({
       locale: locale === "id" ? "id_ID" : "en_US",
       type: "website",
     },
+    // iOS otherwise rewrites phone numbers, addresses and dates into links
+    // before React hydrates, so the DOM no longer matches what it rendered.
+    formatDetection: { telephone: false, address: false, email: false, date: false },
   };
 }
 
@@ -86,6 +89,17 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Error reporter: sends browser errors to /api/client-error, which
+            logs them on the server. Runs before any app code so it also sees
+            crashes during hydration. At most 8 reports per page view. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var n=0;function send(kind,msg,stack,where){if(n++>=8)return;try{var b=JSON.stringify({kind:kind,msg:String(msg).slice(0,500),stack:String(stack||'').slice(0,1500),where:where||'',url:location.pathname,w:innerWidth,h:innerHeight,dpr:devicePixelRatio});if(navigator.sendBeacon){navigator.sendBeacon('/api/client-error',new Blob([b],{type:'text/plain'}))}else{fetch('/api/client-error',{method:'POST',body:b,keepalive:true})}}catch(e){}}
+addEventListener('error',function(e){var er=e.error;send('error',e.message||(er&&er.message),er&&er.stack,(e.filename||'')+':'+e.lineno+':'+e.colno)},true);
+addEventListener('unhandledrejection',function(e){var r=e.reason;send('rejection',r&&r.message||r,r&&r.stack)});
+var ce=console.error;console.error=function(){try{var a=[].slice.call(arguments).map(function(x){return x&&x.stack?x.message+' | '+x.stack:String(x)}).join(' ');send('console',a.slice(0,500),'')}catch(e){}return ce.apply(console,arguments)};})();`,
+          }}
+        />
         {/* Adds .js before paint so no-JS visitors never get stuck on hidden
             [data-reveal] elements, and JS visitors never see a flash. */}
         <script
