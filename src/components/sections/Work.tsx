@@ -49,6 +49,7 @@ export default function Work({
           name: item.name,
           year: item.year,
           category: item.category,
+          description: item.description,
           // The dictionary names a shot; the map holds the imported file. An
           // empty or unknown key falls back to the hatch panel.
           image: WORK_SHOTS[item.image],

@@ -69,35 +69,96 @@
   "work": {
     "label": "Work",
     "title": "Selected projects",
+    "intro": "Systems we have built and run for hospitals, clinics, institutions and businesses — from hospital information systems to café point-of-sale.",
     "viewAll": "View all projects",
     "items": [
       {
-        "name": "Smart Hospital SIMRS",
+        "name": "Smart Hospital SIMRS — RS Sukma Wijaya",
+        "category": "Hospital Information System",
+        "year": "2024",
+        "description": "A complete hospital system: registration, ER, outpatient, inpatient, operating theatre, pharmacy, lab and radiology — integrated with BPJS (VClaim, INA-CBG) and SatuSehat.",
+        "image": "smart-hospital-dashboard",
+        "imageAlt": "Smart Hospital SIMRS dashboard for RS Sukma Wijaya: daily visits, inpatient counts, bed status and patient-satisfaction summaries"
+      },
+      {
+        "name": "SIMRS RS Qonaah",
         "category": "Hospital Information System",
         "year": "2026",
-        "image": "smart-hospital-dashboard",
-        "imageAlt": "Smart Hospital SIMRS dashboard: daily visits, inpatient counts, bed status and patient-satisfaction summaries"
+        "description": "The same SIMRS platform rolled out for RS Qonaah: electronic medical records, outpatient, inpatient, ER and radiology in one system.",
+        "image": "simrs-qonaah",
+        "imageAlt": "Sign-in page of the RS Qonaah hospital information system"
       },
       {
-        "name": "Project Name Two",
-        "category": "Company Profile",
+        "name": "SIKEU — Finance & Jaspel, RSUD dr. Mohammad Zyn",
+        "category": "Hospital Finance",
+        "year": "2026",
+        "description": "Hospital finance: medical-service fee (jaspel) distribution from BPJS claims, payroll, incentives, income tax (PPh 21/23) and profit-and-loss reports. Data comes in by Excel import; slips print to PDF.",
+        "image": "sikeu-jaspel",
+        "imageAlt": "Sign-in page of SIKEU, the finance system of RSUD dr. Mohammad Zyn"
+      },
+      {
+        "name": "Clinic Management System — RLS Medica",
+        "category": "Clinic Information System",
         "year": "2025",
-        "image": "",
-        "imageAlt": ""
+        "description": "Registration, clinic queues, doctor examinations, pharmacy, laboratory and billing in one app that works on desktop and phone alike.",
+        "image": "simklinik-rlsmedica",
+        "imageAlt": "Sign-in page of the RLS Medica clinic management system"
       },
       {
-        "name": "Project Name Three",
-        "category": "Mobile Application",
-        "year": "2025",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "name": "Project Name Four",
-        "category": "Data Integration",
+        "name": "Staff Attendance & Payroll — RS Sukma Wijaya",
+        "category": "Human Resources",
         "year": "2024",
-        "image": "",
-        "imageAlt": ""
+        "description": "Clock-in from a phone with photo and location, shift schedules, leave, overtime and field duty, through to payroll and payslips.",
+        "image": "absensi-sukmawijaya",
+        "imageAlt": "Sign-in page of the RS Sukma Wijaya staff attendance app"
+      },
+      {
+        "name": "SWICAT — CAT & Civil-Service Question Bank",
+        "category": "Education Platform",
+        "year": "2026",
+        "description": "Computer-based test simulation and question banks for the CPNS civil-service exam, functional-position and nurse competency tests — timed tryouts, passing-grade scoring and online payment.",
+        "image": "swicat",
+        "imageAlt": "SWICAT home page showing a sample CPNS tryout question and question navigator"
+      },
+      {
+        "name": "Helpdesk Ticket Support",
+        "category": "Customer Support",
+        "year": "2026",
+        "description": "A support-ticket portal for SWI clients: client staff, technicians and guests without an account can raise and follow tickets, with Telegram notifications.",
+        "image": "helpdesk",
+        "imageAlt": "Solution Web Infotech helpdesk landing page with client login, technician login and guest form"
+      },
+      {
+        "name": "Smart SPPG",
+        "category": "Distribution & Nutrition SaaS",
+        "year": "2026",
+        "description": "Multi-tenant SaaS for distributors and SPPG nutrition-service units: stock in and out, purchase orders and returns, meal menus, distribution and reports — on Basic and Enterprise plans.",
+        "image": "smart-sppg",
+        "imageAlt": "Smart SPPG sign-in page with the Basic and Enterprise subscription plans"
+      },
+      {
+        "name": "SentuhOrder — Ameera Cafe",
+        "category": "F&B Point of Sale",
+        "year": "2026",
+        "description": "Table ordering and café checkout: menu catalogue and promos, online payment, product ratings, plus cashier, ingredient and receivables reports.",
+        "image": "sentuhorder-ameera-cafe",
+        "imageAlt": "Sign-in page of SentuhOrder, the Ameera Cafe ordering app"
+      },
+      {
+        "name": "Toko Ameera Cashier",
+        "category": "Retail Point of Sale",
+        "year": "2025",
+        "description": "A web-based shop cashier for daily sales, product data and sales reports.",
+        "image": "kasir-ameera",
+        "imageAlt": "Sign-in page of the Toko Ameera cashier app"
+      },
+      {
+        "name": "Inventory System",
+        "category": "Stock & Asset Management",
+        "year": "2025",
+        "description": "Online stock and asset management per warehouse, with superadmin, warehouse-admin and user roles.",
+        "image": "inventory",
+        "imageAlt": "Inventory System home page: an app for managing stock and assets"
       }
     ]
   },

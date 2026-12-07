@@ -1,5 +1,15 @@
 import type { StaticImageData } from "next/image";
 import smartHospitalDashboard from "@/assets/work/smart-hospital-dashboard.webp";
+import simrsQonaah from "@/assets/work/simrs-qonaah.webp";
+import sikeuJaspel from "@/assets/work/sikeu-jaspel.webp";
+import simklinikRlsmedica from "@/assets/work/simklinik-rlsmedica.webp";
+import absensiSukmawijaya from "@/assets/work/absensi-sukmawijaya.webp";
+import swicat from "@/assets/work/swicat.webp";
+import helpdesk from "@/assets/work/helpdesk.webp";
+import smartSppg from "@/assets/work/smart-sppg.webp";
+import sentuhorderAmeeraCafe from "@/assets/work/sentuhorder-ameera-cafe.webp";
+import kasirAmeera from "@/assets/work/kasir-ameera.webp";
+import inventory from "@/assets/work/inventory.webp";
 
 /**
  * Project screenshots, keyed by the `image` value in the dictionaries.
@@ -17,4 +27,14 @@ import smartHospitalDashboard from "@/assets/work/smart-hospital-dashboard.webp"
  */
 export const WORK_SHOTS: Record<string, StaticImageData> = {
   "smart-hospital-dashboard": smartHospitalDashboard,
+  "simrs-qonaah": simrsQonaah,
+  "sikeu-jaspel": sikeuJaspel,
+  "simklinik-rlsmedica": simklinikRlsmedica,
+  "absensi-sukmawijaya": absensiSukmawijaya,
+  swicat,
+  helpdesk,
+  "smart-sppg": smartSppg,
+  "sentuhorder-ameera-cafe": sentuhorderAmeeraCafe,
+  "kasir-ameera": kasirAmeera,
+  inventory,
 };

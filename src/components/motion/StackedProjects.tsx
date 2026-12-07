@@ -34,7 +34,9 @@ import type { Locale } from "@/i18n/config";
 const ENTER_DISTANCE = 800;
 const TAB_STACK_GAP = 39;
 const DEPTH_SCALE = 0.025;
-const MAX_STACK_DEPTH = 6;
+/** Tabs shown behind the front card. The stage leaves 3 × TAB_STACK_GAP of
+    headroom; deeper than that and a long list climbs out of the viewport. */
+const MAX_STACK_DEPTH = 3;
 /** Viewport heights of scroll per card after the first. */
 const SCROLL_PER_CARD = 90;
 
@@ -42,6 +44,8 @@ export type StackedItem = {
   name: string;
   year: string;
   category: string;
+  /** One or two sentences on what the system does. */
+  description?: string;
   /** An imported shot, so its real proportions are known. Without one the
       card shows the hatch stand-in. */
   image?: StaticImageData;
@@ -188,6 +192,10 @@ export default function StackedProjects({
                   </p>
 
                   <h3 className="t-h2 stack__title">{item.name}</h3>
+
+                  {item.description ? (
+                    <p className="stack__desc">{item.description}</p>
+                  ) : null}
 
                   <Link
                     href={`/${locale}/portofolio`}

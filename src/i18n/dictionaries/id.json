@@ -69,35 +69,96 @@
   "work": {
     "label": "Portofolio",
     "title": "Pekerjaan terpilih",
+    "intro": "Sistem yang kami bangun dan jalankan untuk rumah sakit, klinik, instansi, dan pelaku usaha — dari SIMRS hingga kasir kafe.",
     "viewAll": "Lihat semua proyek",
     "items": [
       {
-        "name": "Smart Hospital SIMRS",
+        "name": "Smart Hospital SIMRS — RS Sukma Wijaya",
+        "category": "Sistem Informasi Rumah Sakit",
+        "year": "2024",
+        "description": "SIMRS menyeluruh: pendaftaran, IGD, rawat jalan, rawat inap, kamar operasi, farmasi, laboratorium, dan radiologi — terhubung dengan BPJS (VClaim, INA-CBG) dan SatuSehat.",
+        "image": "smart-hospital-dashboard",
+        "imageAlt": "Dashboard Smart Hospital SIMRS RS Sukma Wijaya: ringkasan kunjungan harian, rawat inap, status bed, dan kepuasan pasien"
+      },
+      {
+        "name": "SIMRS RS Qonaah",
         "category": "Sistem Informasi Rumah Sakit",
         "year": "2026",
-        "image": "smart-hospital-dashboard",
-        "imageAlt": "Dashboard Smart Hospital SIMRS: ringkasan kunjungan harian, rawat inap, status bed, dan kepuasan pasien"
+        "description": "Platform SIMRS yang sama diterapkan untuk RS Qonaah: rekam medis elektronik, rawat jalan, rawat inap, IGD, dan radiologi dalam satu sistem.",
+        "image": "simrs-qonaah",
+        "imageAlt": "Halaman masuk SIMRS RS Qonaah"
       },
       {
-        "name": "Nama Proyek Dua",
-        "category": "Company Profile",
+        "name": "SIKEU — Keuangan & Jaspel RSUD dr. Mohammad Zyn",
+        "category": "Keuangan Rumah Sakit",
+        "year": "2026",
+        "description": "Sistem keuangan rumah sakit: distribusi jasa pelayanan dari klaim BPJS, payroll, insentif, PPh 21/23, dan laporan laba-rugi. Data masuk lewat impor Excel, slip dicetak ke PDF.",
+        "image": "sikeu-jaspel",
+        "imageAlt": "Halaman masuk SIKEU, sistem keuangan RSUD dr. Mohammad Zyn"
+      },
+      {
+        "name": "SIM Klinik — RLS Medica",
+        "category": "Sistem Informasi Klinik",
         "year": "2025",
-        "image": "",
-        "imageAlt": ""
+        "description": "Pendaftaran, antrean poli, pemeriksaan dokter, apotek, laboratorium, dan kasir klinik dalam satu aplikasi yang nyaman dipakai di komputer maupun ponsel.",
+        "image": "simklinik-rlsmedica",
+        "imageAlt": "Halaman masuk SIM Klinik RLS Medica"
       },
       {
-        "name": "Nama Proyek Tiga",
-        "category": "Aplikasi Mobile",
-        "year": "2025",
-        "image": "",
-        "imageAlt": ""
-      },
-      {
-        "name": "Nama Proyek Empat",
-        "category": "Integrasi Data",
+        "name": "Absensi & Payroll Pegawai — RS Sukma Wijaya",
+        "category": "Kepegawaian",
         "year": "2024",
-        "image": "",
-        "imageAlt": ""
+        "description": "Presensi dari ponsel dengan foto dan lokasi, jadwal shift, cuti, lembur, dan dinas luar, sampai penggajian dan slip gaji pegawai.",
+        "image": "absensi-sukmawijaya",
+        "imageAlt": "Halaman masuk aplikasi presensi pegawai RS Sukma Wijaya"
+      },
+      {
+        "name": "SWICAT — CAT & Bank Soal ASN",
+        "category": "Platform Edukasi",
+        "year": "2026",
+        "description": "Simulasi CAT dan bank soal untuk SKD CPNS, Uji Kompetensi Jabatan Fungsional, dan UKOM Perawat — tryout berwaktu, penilaian passing grade, dan pembayaran online.",
+        "image": "swicat",
+        "imageAlt": "Beranda SWICAT dengan contoh soal tryout SKD CPNS dan navigasi nomor soal"
+      },
+      {
+        "name": "Helpdesk Ticket Support",
+        "category": "Layanan Dukungan",
+        "year": "2026",
+        "description": "Portal tiket dukungan untuk klien SWI: staf klien, teknisi, dan tamu tanpa akun bisa membuat serta memantau tiket, dengan notifikasi lewat Telegram.",
+        "image": "helpdesk",
+        "imageAlt": "Halaman depan Helpdesk Solution Web Infotech dengan pilihan login klien, login teknisi, dan form tamu"
+      },
+      {
+        "name": "Smart SPPG",
+        "category": "SaaS Distribusi & Gizi",
+        "year": "2026",
+        "description": "SaaS multi-tenant untuk distributor dan SPPG: stok masuk-keluar, order dan retur barang, menu makanan, distribusi, hingga laporan — dengan paket langganan Basic dan Enterprise.",
+        "image": "smart-sppg",
+        "imageAlt": "Halaman masuk Smart SPPG dengan pilihan paket langganan Basic dan Enterprise"
+      },
+      {
+        "name": "SentuhOrder — Ameera Cafe",
+        "category": "Point of Sale F&B",
+        "year": "2026",
+        "description": "Pemesanan per meja dan kasir kafe: katalog menu dan promo, pembayaran online, rating produk, serta laporan kasir, bahan baku, dan hutang-piutang.",
+        "image": "sentuhorder-ameera-cafe",
+        "imageAlt": "Halaman masuk SentuhOrder, aplikasi pemesanan Ameera Cafe"
+      },
+      {
+        "name": "Kasir Toko Ameera",
+        "category": "Point of Sale Retail",
+        "year": "2025",
+        "description": "Aplikasi kasir toko berbasis web untuk transaksi penjualan harian, data barang, dan laporan penjualan.",
+        "image": "kasir-ameera",
+        "imageAlt": "Halaman masuk aplikasi kasir Toko Ameera"
+      },
+      {
+        "name": "Inventory System",
+        "category": "Manajemen Stok & Aset",
+        "year": "2025",
+        "description": "Pengelolaan stok dan aset per gudang secara online, dengan peran superadmin, admin gudang, dan pengguna.",
+        "image": "inventory",
+        "imageAlt": "Beranda Inventory System: aplikasi inventory untuk mengelola stok dan aset"
       }
     ]
   },

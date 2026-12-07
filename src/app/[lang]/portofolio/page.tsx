@@ -21,7 +21,7 @@ export default async function WorkPage({
 
   return (
     <>
-      <PageHeader label={t.work.label} title={t.work.title} intro={t.placeholder.notice} />
+      <PageHeader label={t.work.label} title={t.work.title} intro={t.work.intro} />
 
       <SectionMorph topColor="var(--bg)" bottomColor="var(--surface)" />
 
