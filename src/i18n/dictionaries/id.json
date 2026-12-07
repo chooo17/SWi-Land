@@ -379,7 +379,14 @@
     ]
   },
   "clients": {
-    "label": "Dipercaya oleh"
+    "label": "Mitra kami",
+    "title": "Dipercaya rumah sakit, klinik, dan usaha yang menjalankan sistem kami setiap hari.",
+    "kinds": {
+      "hospital": "Rumah sakit",
+      "regional": "Rumah sakit daerah",
+      "clinic": "Klinik khitan",
+      "cafe": "Kafe & retail"
+    }
   },
   "cta": {
     "title": "Punya proyek?",
@@ -391,6 +398,8 @@
     "localTime": "Waktu setempat",
     "rights": "Hak cipta dilindungi.",
     "social": "Sosial",
-    "sitemap": "Halaman"
+    "sitemap": "Halaman",
+    "visitors": "pengunjung",
+    "visitorsToday": "hari ini"
   }
 }

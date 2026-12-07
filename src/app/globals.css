@@ -234,7 +234,7 @@ html.lenis body {
    still see everything.
 ------------------------------------------------------------------ */
 
-.js [data-reveal] {
+.js [data-reveal]:not([data-revealed]) {
   will-change: transform, opacity;
 }
 
@@ -1476,4 +1476,97 @@ html.lenis body {
   margin-inline: clamp(1.25rem, 2.5vw, 2.5rem);
   white-space: nowrap;
   opacity: 0.3;
+}
+
+/* ------------------------------------------------------------------
+   Our partners
+------------------------------------------------------------------ */
+.partners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: clamp(2rem, 5svh, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .partners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .partners {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.partner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  background: var(--bg);
+  transition: border-color 0.4s var(--ease-swi), transform 0.4s var(--ease-swi);
+}
+
+.partner:hover {
+  border-color: color-mix(in srgb, var(--color-brand-blue) 40%, transparent);
+  transform: translateY(-3px);
+}
+
+/* The last card of an odd row on phones spans both columns rather than
+   sitting alone at half width. */
+@media (max-width: 767px) {
+  .partner:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.partner__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(5.5rem, 9vw, 7.5rem);
+  margin-bottom: 0.75rem;
+}
+
+.partner__img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.partner__img--wide {
+  height: auto;
+  max-height: 72%;
+}
+
+.partner__name {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* ------------------------------------------------------------------
+   Phones and tablets: the light motion layer (see src/lib/device.ts).
+   Every will-change and filter below is its own GPU layer. A desktop
+   holds hundreds; iOS Safari at 3x density runs out of memory, kills
+   the tab and reloads it. Here the reveals stay, the layers go.
+------------------------------------------------------------------ */
+@media (hover: none), (pointer: coarse), (max-width: 991px) {
+  .js [data-reveal]:not([data-revealed]),
+  .crowd__walker,
+  .service-row__content,
+  .stack__card,
+  .orbit__tile {
+    will-change: auto;
+  }
+
+  .js [data-reveal="div"]:not([data-revealed]) {
+    filter: none;
+  }
 }

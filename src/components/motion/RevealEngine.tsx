@@ -18,6 +18,7 @@ import {
   INK_SOFTNESS,
 } from "@/lib/ink";
 import { whenIntroReady } from "@/lib/intro";
+import { lightFx } from "@/lib/device";
 
 /**
  * The attribute-driven animation layer.
@@ -72,6 +73,7 @@ export default function RevealEngine() {
       }
       if (!armed) return;
 
+      const light = lightFx();
       const splits: SplitText[] = [];
       const inkLines: HTMLElement[] = [];
 
@@ -95,15 +97,11 @@ export default function RevealEngine() {
         splits.push(split);
 
         const lines = split.lines as HTMLElement[];
-        const handles = lines.map((line) => {
-          inkLines.push(line);
-          return attachInk(line, INK_SPREAD, INK_SOFTNESS);
-        });
 
-        // No SVG filter support: fall back to a plain fade so the copy is never
-        // left invisible.
-        if (handles.every((h) => h === null)) {
-          gsap.set(el, { autoAlpha: 0 });
+        // Phones, or no SVG filter support: a plain fade, so the copy is never
+        // left invisible and no filtered layers pile up.
+        const fallback = () => {
+          gsap.set(el, { visibility: "visible", autoAlpha: 0 });
           gsap.to(el, {
             autoAlpha: 1,
             duration: MOTION.durL,
@@ -111,6 +109,10 @@ export default function RevealEngine() {
             onComplete: () => settle(el),
             scrollTrigger: { trigger: el, start: "top bottom", once: true },
           });
+        };
+
+        if (light) {
+          fallback();
           return;
         }
 
@@ -121,6 +123,24 @@ export default function RevealEngine() {
           start: "top bottom",
           once: true,
           onEnter: () => {
+            // Filters go on only when the line is about to play. Attaching them
+            // all at load holds every line of the page on its own rasterised
+            // layer before the visitor has scrolled to any of it.
+            const handles = lines.map((line) => {
+              inkLines.push(line);
+              return attachInk(line, INK_SPREAD, INK_SOFTNESS);
+            });
+
+            if (handles.every((h) => h === null)) {
+              gsap.to(el, {
+                autoAlpha: 1,
+                duration: MOTION.durL,
+                ease: "Out",
+                onComplete: () => settle(el),
+              });
+              return;
+            }
+
             gsap.set(el, { autoAlpha: 1 });
             const tl = gsap.timeline({
               delay: readDelay(el),
@@ -198,11 +218,13 @@ export default function RevealEngine() {
         // instead of sliding, which is what keeps its page from feeling like a
         // list of things flying in from the bottom.
         if (kind === "div") {
-          Object.assign(fromVars, { opacity: 0, y: 24, filter: "blur(20px)" });
+          // No blur on phones: a 20px blur on a whole block is a large filtered
+          // layer, and a page of them is what takes iOS Safari down.
+          Object.assign(fromVars, light ? { opacity: 0, y: 24 } : { opacity: 0, y: 24, filter: "blur(20px)" });
           Object.assign(toVars, {
             opacity: 1,
             y: 0,
-            filter: "blur(0px)",
+            ...(light ? {} : { filter: "blur(0px)" }),
             duration: MOTION.durL,
             ease: "Out",
           });

@@ -22,6 +22,8 @@
  * should be plain text again.
  */
 
+import { lightFx } from "./device";
+
 const DEFS_ID = "swi-ink-defs";
 const FILTER_ATTR = "data-ink-filter";
 
@@ -63,7 +65,8 @@ function defs(): SVGSVGElement {
 
 /**
  * Attaches an ink filter to `line` and returns the two nodes to animate, or
- * null when the browser cannot do SVG filters.
+ * null when the browser cannot do SVG filters or the device should not run
+ * them (see `lightFx`). Callers fall back to a plain fade on null.
  */
 export function attachInk(
   line: HTMLElement,
@@ -71,6 +74,7 @@ export function attachInk(
   softness: number
 ): InkHandles | null {
   detachInk(line);
+  if (lightFx()) return null;
 
   const id = `swi-ink-${(seq += 1)}`;
   const filter = document.createElementNS("http://www.w3.org/2000/svg", "filter");

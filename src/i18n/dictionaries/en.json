@@ -379,7 +379,14 @@
     ]
   },
   "clients": {
-    "label": "Trusted by"
+    "label": "Our partners",
+    "title": "Trusted by the hospitals, clinics and businesses that run our systems every day.",
+    "kinds": {
+      "hospital": "Hospital",
+      "regional": "Regional hospital",
+      "clinic": "Circumcision clinic",
+      "cafe": "Café & retail"
+    }
   },
   "cta": {
     "title": "Got a project?",
@@ -391,6 +398,8 @@
     "localTime": "Local time",
     "rights": "All rights reserved.",
     "social": "Social",
-    "sitemap": "Pages"
+    "sitemap": "Pages",
+    "visitors": "visitors",
+    "visitorsToday": "today"
   }
 }

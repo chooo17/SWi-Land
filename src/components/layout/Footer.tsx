@@ -8,6 +8,7 @@ import swiLogo from "@/assets/brand/swi-logo.png";
 import SectionMorph from "@/components/motion/SectionMorph";
 import FooterMark from "@/components/motion/FooterMark";
 import { SOCIAL_LINKS } from "@/data/contact";
+import VisitorCount from "@/components/layout/VisitorCount";
 
 export default function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const year = new Date().getFullYear();
@@ -95,6 +96,10 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
         <p className="t-meta opacity-50">
           © {year} PT Solution Web Infotech. {t.footer.rights}
         </p>
+        <VisitorCount
+          locale={locale}
+          labels={{ total: t.footer.visitors, today: t.footer.visitorsToday }}
+        />
         {/* The company's field, from the About facts ("Software berbasis web"). */}
         <p className="t-meta opacity-50">{t.about.facts[0].value}</p>
       </div>
