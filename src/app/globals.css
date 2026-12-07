@@ -1088,3 +1088,392 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Integration map (mind map around the SIMRS)
+------------------------------------------------------------------ */
+
+.imap {
+  --imap-card: var(--surface);
+  --imap-chip: var(--bg);
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Connectors live under the cards and the hub; both are opaque, so a line
+   only shows in the gutters between them. */
+.imap__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.imap__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.imap__dot {
+  fill: var(--accent);
+}
+
+.imap__hub-cell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+
+.imap__hub {
+  display: flex;
+  aspect-ratio: 1;
+  width: clamp(9rem, 15vw, 13rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  /* Two soft rings: the "idea in the middle of the page" of a brainstorm. */
+  box-shadow:
+    0 0 0 0.6rem color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 0 1.4rem color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.imap__hub-mark {
+  width: auto;
+  height: clamp(2.25rem, 3.2vw, 3rem);
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.75rem;
+  background: var(--color-brand-cream);
+  box-sizing: content-box;
+}
+
+.imap__hub-title {
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.imap__hub-sub {
+  opacity: 0.7;
+}
+
+.imap__card {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  background: var(--imap-card);
+}
+
+.imap__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.imap__title {
+  margin: 0;
+}
+
+.imap__badge {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--color-brand-cream);
+  white-space: nowrap;
+}
+
+.imap__body {
+  margin: 0.75rem 0 0;
+  font-weight: 500;
+  font-size: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.imap__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.imap__chip {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--imap-chip);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.imap__note {
+  margin: 0.9rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  opacity: 0.65;
+}
+
+/* Desktop: the hub in the middle column, two cards on each side, the fifth
+   underneath. */
+@media (min-width: 1024px) {
+  .imap {
+    grid-template-columns: minmax(0, 1fr) clamp(13rem, 17vw, 16rem) minmax(0, 1fr);
+    grid-template-areas:
+      "bpjs      hub  satusehat"
+      "nursecall hub  absensi"
+      "alkes     alkes alkes";
+    column-gap: clamp(3rem, 6vw, 6.5rem);
+    row-gap: clamp(2rem, 4svh, 3rem);
+    align-items: start;
+  }
+
+  .imap__hub-cell { grid-area: hub; align-self: center; }
+  .imap__card--bpjs { grid-area: bpjs; }
+  .imap__card--satusehat { grid-area: satusehat; }
+  .imap__card--nursecall { grid-area: nursecall; }
+  .imap__card--absensi { grid-area: absensi; }
+  .imap__card--alkes {
+    grid-area: alkes;
+    justify-self: center;
+    width: min(100%, 38rem);
+    margin-top: clamp(1rem, 3svh, 2rem);
+  }
+}
+
+/* Stacked: a spine down the left edge, a tick and a node for each card. */
+@media (max-width: 1023px) {
+  .imap {
+    padding-left: 1.75rem;
+  }
+
+  .imap::before {
+    position: absolute;
+    top: 3rem;
+    bottom: 2rem;
+    left: 0.5rem;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0.6;
+    content: "";
+  }
+
+  .imap__hub-cell {
+    justify-items: start;
+    margin: 0.75rem 0 1.5rem -1.25rem;
+  }
+
+  .imap__hub {
+    width: 7.5rem;
+    box-shadow:
+      0 0 0 0.4rem color-mix(in srgb, var(--accent) 22%, transparent),
+      0 0 0 0.85rem color-mix(in srgb, var(--accent) 9%, transparent);
+  }
+
+  /* No room for the subtitle inside a 7.5rem disc. */
+  .imap__hub-sub {
+    display: none;
+  }
+
+  .imap__card::before,
+  .imap__card::after {
+    position: absolute;
+    background: var(--accent);
+    content: "";
+  }
+
+  /* Tick from the spine to the card edge. */
+  .imap__card::before {
+    top: 1.9rem;
+    left: -1.25rem;
+    width: 1.25rem;
+    height: 2px;
+  }
+
+  /* Node on the spine. */
+  .imap__card::after {
+    top: calc(1.9rem - 5px);
+    left: calc(-1.25rem - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+}
+
+/* ------------------------------------------------------------------
+   About page
+------------------------------------------------------------------ */
+
+/* The logo on a cream plate, tilted a touch so it reads as a printed card
+   laid on the page rather than a pasted image. */
+.about-logo {
+  display: inline-grid;
+  place-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 1.5rem;
+  background: var(--color-brand-cream);
+  box-shadow:
+    0 24px 48px -24px color-mix(in srgb, var(--color-brand-blue) 45%, transparent),
+    inset 0 0 0 1px var(--hairline);
+  rotate: -2deg;
+  transition: rotate 0.6s var(--ease-swi);
+}
+
+.about-logo:hover {
+  rotate: 0deg;
+}
+
+.about-principles {
+  display: grid;
+  gap: 1rem;
+  margin: clamp(2rem, 5svh, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .about-principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .about-principles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.about-principle {
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  background: var(--surface);
+  transition:
+    background-color 0.4s var(--ease-swi),
+    color 0.4s var(--ease-swi);
+}
+
+.about-principle:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.about-principle__no {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.about-principle__body,
+.about-step__body {
+  margin: 0.75rem 0 0;
+  font-weight: 500;
+  font-size: clamp(0.9rem, 0.85rem + 0.2vw, 1.0625rem);
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+/* Five steps on one rail: a line runs through the numbered discs. */
+.about-process {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  margin: clamp(2.5rem, 6svh, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-step {
+  position: relative;
+}
+
+.about-step__no {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--color-brand-orange);
+  color: var(--color-brand-cream);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1024px) {
+  .about-process {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .about-process::before {
+    position: absolute;
+    top: 1.625rem;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: color-mix(in srgb, var(--color-brand-cream) 30%, transparent);
+    content: "";
+  }
+}
+
+@media (max-width: 1023px) {
+  .about-process {
+    padding-left: 4.5rem;
+  }
+
+  .about-process::before {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 1.625rem;
+    width: 2px;
+    background: color-mix(in srgb, var(--color-brand-cream) 30%, transparent);
+    content: "";
+  }
+
+  .about-step__no {
+    position: absolute;
+    top: -0.25rem;
+    left: -4.5rem;
+  }
+
+  .about-step h3 {
+    margin-top: 0;
+  }
+}
+
+.about-sector__title {
+  transition: color 0.4s var(--ease-swi), translate 0.4s var(--ease-swi);
+}
+
+.about-sector:hover .about-sector__title {
+  color: var(--accent);
+  translate: 0.5rem 0;
+}
+
+.about-stack-item {
+  margin-inline: clamp(1.25rem, 2.5vw, 2.5rem);
+  white-space: nowrap;
+  opacity: 0.3;
+}

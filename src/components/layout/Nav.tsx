@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import swiMark from "@/assets/brand/swi-mark.png";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
@@ -134,11 +136,14 @@ export default function Nav({ locale, t }: { locale: Locale; t: Dictionary }) {
         className="fixed inset-x-0 top-0 z-[8000] text-[var(--fg)] transition-[background-color,backdrop-filter] duration-500 data-[pinned=true]:bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] data-[pinned=true]:backdrop-blur-md"
       >
         <div className="shell flex items-center justify-between py-5">
-          <Link href={`/${locale}`} className="t-meta">
-            {/* Logo placeholder — drop the SVG in here when it arrives. */}
-            <span className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-full bg-[var(--accent)]" />
-              SWI
+          <Link href={`/${locale}`} className="t-meta" aria-label="Solution Web Infotech">
+            <span className="flex items-center gap-3">
+              {/* The mark keeps a cream disc behind it: invisible on the cream
+                  theme, and what keeps its blue stroke readable on the dark one. */}
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-brand-cream)]">
+                <Image src={swiMark} alt="" priority className="h-7 w-auto" sizes="40px" />
+              </span>
+              <span aria-hidden>Solution Web Infotech</span>
             </span>
           </Link>
 

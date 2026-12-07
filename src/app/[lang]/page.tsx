@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import Hero from "@/components/sections/Hero";
 import Statement from "@/components/sections/Statement";
 import Services from "@/components/sections/Services";
+import Integrations from "@/components/sections/Integrations";
 import WorksIntro from "@/components/sections/WorksIntro";
 import Work from "@/components/sections/Work";
 import Stats from "@/components/sections/Stats";
@@ -40,6 +41,16 @@ export default async function HomePage({
 
       <Services t={t} />
       <SectionMorph topColor={BG} bottomColor={SURFACE} />
+
+      <Integrations t={t} ground={SURFACE} />
+
+      {/* Integrations and WorksIntro share the surface ground; a hairline
+          marks the join instead of a morph into a colour that isn't there. */}
+      <div className="relative z-10 bg-[var(--surface)]">
+        <div className="shell">
+          <div className="hairline" />
+        </div>
+      </div>
 
       <WorksIntro t={t} />
       <SectionMorph topColor={SURFACE} bottomColor={BG} reverse />

@@ -66,6 +66,197 @@
       }
     ]
   },
+  "integrations": {
+    "label": "Integrasi",
+    "title": "Satu SIMRS, tersambung ke semuanya",
+    "intro": "Peta integrasi yang sudah berjalan di SIMRS kami — dari bridging BPJS dan SATUSEHAT sampai alat kesehatan di ruang periksa.",
+    "center": {
+      "title": "SIMRS",
+      "sub": "Smart Hospital"
+    },
+    "branches": [
+      {
+        "key": "bpjs",
+        "title": "BPJS Kesehatan",
+        "badge": "100%",
+        "body": "Seluruh layanan bridging BPJS untuk rumah sakit terhubung langsung dari SIMRS.",
+        "items": [
+          "VClaim: SEP, rujukan, rencana kontrol, SPRI",
+          "Antrean Online & Mobile JKN",
+          "Apotek Online",
+          "INA-CBG / E-Klaim",
+          "i-Care JKN",
+          "Frista (verifikasi wajah)",
+          "Aplicares (ketersediaan kamar)",
+          "HFIS (jadwal dokter)",
+          "PRB & LPK"
+        ],
+        "note": ""
+      },
+      {
+        "key": "satusehat",
+        "title": "SATUSEHAT",
+        "badge": "19 resource",
+        "body": "Data pelayanan dikirim ke platform SATUSEHAT Kemenkes dalam format FHIR R4.",
+        "items": [
+          "Encounter",
+          "Condition",
+          "Observation",
+          "Procedure",
+          "Composition",
+          "AllergyIntolerance",
+          "ClinicalImpression",
+          "CarePlan",
+          "EpisodeOfCare",
+          "QuestionnaireResponse",
+          "ServiceRequest",
+          "Specimen",
+          "DiagnosticReport",
+          "ImagingStudy",
+          "MedicationRequest",
+          "MedicationDispense",
+          "MedicationStatement",
+          "Immunization",
+          "NutritionOrder"
+        ],
+        "note": "Prasyarat: Organization, Location, Practitioner, Patient, dan Medication (KFA)."
+      },
+      {
+        "key": "nursecall",
+        "title": "Nurse Call",
+        "badge": "Rawat inap",
+        "body": "Sistem nurse call di ruang rawat inap terhubung dengan data pasien dan bed di SIMRS.",
+        "items": [
+          "Ruang & bed rawat inap",
+          "Data pasien SIMRS"
+        ],
+        "note": ""
+      },
+      {
+        "key": "absensi",
+        "title": "Absensi & Kepegawaian",
+        "badge": "API",
+        "body": "Aplikasi absensi membaca data induk pegawai dari SIMRS, jadi jadwal dan akun cukup dikelola di satu tempat.",
+        "items": [
+          "Akun pegawai",
+          "Jadwal & tipe shift",
+          "Lokasi presensi",
+          "Cuti, lembur, dinas luar",
+          "Payroll & slip gaji"
+        ],
+        "note": ""
+      },
+      {
+        "key": "alkes",
+        "title": "Alat Kesehatan",
+        "badge": "HL7 · DICOM",
+        "body": "Hasil pemeriksaan dari alat masuk ke rekam medis tanpa diketik ulang.",
+        "items": [
+          "Analyzer laboratorium (LIS, HL7)",
+          "Radiologi PACS / DICOM",
+          "EKG",
+          "Spirometri"
+        ],
+        "note": ""
+      }
+    ]
+  },
+  "about": {
+    "title": "Tentang kami",
+    "intro": "PT Solution Web Infotech adalah perusahaan perangkat lunak berbasis web dari Sampang, Jawa Timur. Sistem kami dipakai setiap hari oleh rumah sakit, klinik, peserta seleksi ASN, hingga toko dan kafe.",
+    "lead": "perangkat lunak yang hidup di browser, dan benar-benar dipakai.",
+    "story": [
+      "Semua yang kami buat berjalan di web: dibuka dari browser di komputer atau ponsel, tanpa instalasi di tiap perangkat, dan diperbarui di satu tempat.",
+      "Sejak sistem pertama kami berjalan pada 2024, fokusnya tetap sama — menerjemahkan alur kerja nyata di lapangan menjadi aplikasi yang rapi, aman, dan tersambung dengan sistem lain."
+    ],
+    "facts": [
+      {
+        "label": "Bidang",
+        "value": "Software berbasis web"
+      },
+      {
+        "label": "Berbasis di",
+        "value": "Sampang, Jawa Timur"
+      },
+      {
+        "label": "Melayani sejak",
+        "value": "2024"
+      },
+      {
+        "label": "Fokus",
+        "value": "Kesehatan, pendidikan, ritel & F&B, distribusi"
+      }
+    ],
+    "principlesLabel": "Kenapa berbasis web",
+    "principlesTitle": "Empat alasan kami membangun di web",
+    "principles": [
+      {
+        "title": "Tanpa instalasi",
+        "body": "Cukup browser. Pegawai baru bisa langsung bekerja dari komputer mana pun di jaringan Anda, atau dari ponsel."
+      },
+      {
+        "title": "Satu data, satu sumber",
+        "body": "Semua data tersimpan di server pusat — tidak ada salinan berbeda di tiap komputer yang harus dicocokkan."
+      },
+      {
+        "title": "Tersambung ke sistem lain",
+        "body": "Bridging dan API bawaan: BPJS, SATUSEHAT, alat kesehatan, hingga aplikasi absensi."
+      },
+      {
+        "title": "Diperbarui tanpa jeda",
+        "body": "Perbaikan dan fitur baru dipasang sekali di server, lalu langsung dipakai semua pengguna."
+      }
+    ],
+    "processLabel": "Cara kami bekerja",
+    "processTitle": "Dari alur kerja ke sistem yang berjalan",
+    "process": [
+      {
+        "title": "Pahami alur",
+        "body": "Duduk bersama tim Anda dan memetakan proses yang benar-benar berjalan, bukan yang tertulis di SOP saja."
+      },
+      {
+        "title": "Rancang",
+        "body": "Alur layar, struktur data, dan integrasi disepakati sebelum kode ditulis."
+      },
+      {
+        "title": "Bangun bertahap",
+        "body": "Fitur dirilis bertahap ke server uji agar tim Anda bisa mencoba lebih awal."
+      },
+      {
+        "title": "Pasang & latih",
+        "body": "Sistem dipasang di server, data awal dipindahkan, dan pengguna dilatih."
+      },
+      {
+        "title": "Dampingi",
+        "body": "Helpdesk tiket, pembaruan keamanan, dan pengembangan lanjutan."
+      }
+    ],
+    "sectorsLabel": "Bidang yang kami layani",
+    "sectorsTitle": "Satu pendekatan, banyak sektor",
+    "sectors": [
+      {
+        "title": "Kesehatan",
+        "body": "SIMRS rumah sakit, SIM klinik, keuangan & jaspel RS, serta absensi pegawai."
+      },
+      {
+        "title": "Pendidikan",
+        "body": "SWICAT — simulasi CAT dan bank soal untuk seleksi ASN dan uji kompetensi."
+      },
+      {
+        "title": "Ritel & F&B",
+        "body": "Kasir toko dan pemesanan per meja untuk kafe, lengkap dengan laporan."
+      },
+      {
+        "title": "Distribusi & Gizi",
+        "body": "Smart SPPG untuk distributor dan satuan pelayanan pemenuhan gizi."
+      },
+      {
+        "title": "Operasional",
+        "body": "Inventori stok dan aset, serta helpdesk tiket untuk dukungan klien."
+      }
+    ],
+    "stackLabel": "Teknologi yang kami pakai"
+  },
   "work": {
     "label": "Portofolio",
     "title": "Pekerjaan terpilih",
@@ -166,24 +357,24 @@
     "label": "Angka",
     "items": [
       {
-        "value": 120,
-        "suffix": "+",
-        "label": "Proyek diselesaikan"
+        "value": 13,
+        "suffix": "",
+        "label": "Aplikasi dibangun"
       },
       {
-        "value": 45,
-        "suffix": "+",
-        "label": "Klien aktif"
+        "value": 5,
+        "suffix": "",
+        "label": "Klien"
       },
       {
-        "value": 8,
-        "suffix": " thn",
-        "label": "Pengalaman"
+        "value": 4,
+        "suffix": "",
+        "label": "Rumah sakit & klinik"
       },
       {
-        "value": 99,
-        "suffix": "%",
-        "label": "Uptime layanan"
+        "value": 2024,
+        "suffix": "",
+        "label": "Melayani sejak"
       }
     ]
   },
@@ -196,13 +387,10 @@
     "button": "Mulai obrolan"
   },
   "footer": {
-    "address": "Alamat kantor menyusul",
+    "address": "Jl. Selong Permai 2 Blok H/2, Kab. Sampang, Jawa Timur 69216",
     "localTime": "Waktu setempat",
     "rights": "Hak cipta dilindungi.",
     "social": "Sosial",
     "sitemap": "Halaman"
-  },
-  "placeholder": {
-    "notice": "Konten contoh — akan diganti dengan materi resmi SWI."
   }
 }

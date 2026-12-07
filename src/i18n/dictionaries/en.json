@@ -66,6 +66,197 @@
       }
     ]
   },
+  "integrations": {
+    "label": "Integrations",
+    "title": "One SIMRS, connected to everything",
+    "intro": "The integrations already running in our hospital information system — from BPJS and SATUSEHAT bridging to the medical devices in the exam room.",
+    "center": {
+      "title": "SIMRS",
+      "sub": "Smart Hospital"
+    },
+    "branches": [
+      {
+        "key": "bpjs",
+        "title": "BPJS Kesehatan",
+        "badge": "100%",
+        "body": "Every BPJS bridging service for hospitals, connected straight from the SIMRS.",
+        "items": [
+          "VClaim: SEP, referrals, follow-up plans, SPRI",
+          "Online queue & Mobile JKN",
+          "Apotek Online",
+          "INA-CBG / E-Klaim",
+          "i-Care JKN",
+          "Frista (face verification)",
+          "Aplicares (bed availability)",
+          "HFIS (doctor schedules)",
+          "PRB & LPK"
+        ],
+        "note": ""
+      },
+      {
+        "key": "satusehat",
+        "title": "SATUSEHAT",
+        "badge": "19 resources",
+        "body": "Service data is sent to the Ministry of Health's SATUSEHAT platform as FHIR R4.",
+        "items": [
+          "Encounter",
+          "Condition",
+          "Observation",
+          "Procedure",
+          "Composition",
+          "AllergyIntolerance",
+          "ClinicalImpression",
+          "CarePlan",
+          "EpisodeOfCare",
+          "QuestionnaireResponse",
+          "ServiceRequest",
+          "Specimen",
+          "DiagnosticReport",
+          "ImagingStudy",
+          "MedicationRequest",
+          "MedicationDispense",
+          "MedicationStatement",
+          "Immunization",
+          "NutritionOrder"
+        ],
+        "note": "Prerequisites: Organization, Location, Practitioner, Patient and Medication (KFA)."
+      },
+      {
+        "key": "nursecall",
+        "title": "Nurse Call",
+        "badge": "Inpatient",
+        "body": "The ward nurse-call system is linked to patient and bed data in the SIMRS.",
+        "items": [
+          "Inpatient rooms & beds",
+          "SIMRS patient data"
+        ],
+        "note": ""
+      },
+      {
+        "key": "absensi",
+        "title": "Attendance & HR",
+        "badge": "API",
+        "body": "The attendance app reads staff master data from the SIMRS, so schedules and accounts are managed in one place.",
+        "items": [
+          "Staff accounts",
+          "Schedules & shift types",
+          "Clock-in locations",
+          "Leave, overtime, field duty",
+          "Payroll & payslips"
+        ],
+        "note": ""
+      },
+      {
+        "key": "alkes",
+        "title": "Medical Devices",
+        "badge": "HL7 · DICOM",
+        "body": "Results from the devices land in the medical record without being retyped.",
+        "items": [
+          "Lab analyzers (LIS, HL7)",
+          "Radiology PACS / DICOM",
+          "ECG",
+          "Spirometry"
+        ],
+        "note": ""
+      }
+    ]
+  },
+  "about": {
+    "title": "About us",
+    "intro": "PT Solution Web Infotech is a web-based software company from Sampang, East Java. Our systems are used every day by hospitals, clinics, civil-service candidates, shops and cafés.",
+    "lead": "software that lives in the browser, and actually gets used.",
+    "story": [
+      "Everything we build runs on the web: opened from a browser on a computer or phone, with nothing to install on each device, and updated in one place.",
+      "Since our first system went live in 2024 the focus has stayed the same — turning the way work really happens on the ground into applications that are tidy, secure and connected to other systems."
+    ],
+    "facts": [
+      {
+        "label": "Field",
+        "value": "Web-based software"
+      },
+      {
+        "label": "Based in",
+        "value": "Sampang, East Java"
+      },
+      {
+        "label": "Serving since",
+        "value": "2024"
+      },
+      {
+        "label": "Focus",
+        "value": "Healthcare, education, retail & F&B, distribution"
+      }
+    ],
+    "principlesLabel": "Why web-based",
+    "principlesTitle": "Four reasons we build for the web",
+    "principles": [
+      {
+        "title": "Nothing to install",
+        "body": "A browser is enough. New staff can start work from any computer on your network, or from a phone."
+      },
+      {
+        "title": "One source of data",
+        "body": "All data sits on a central server — no diverging copies on each computer to reconcile."
+      },
+      {
+        "title": "Connected to other systems",
+        "body": "Built-in bridging and APIs: BPJS, SATUSEHAT, medical devices and attendance apps."
+      },
+      {
+        "title": "Updated without downtime",
+        "body": "Fixes and new features are installed once on the server and every user has them at once."
+      }
+    ],
+    "processLabel": "How we work",
+    "processTitle": "From workflow to a running system",
+    "process": [
+      {
+        "title": "Understand",
+        "body": "Sit down with your team and map the process as it really runs, not just as the SOP says."
+      },
+      {
+        "title": "Design",
+        "body": "Screens, data structure and integrations are agreed before any code is written."
+      },
+      {
+        "title": "Build in stages",
+        "body": "Features ship in stages to a test server so your team can try them early."
+      },
+      {
+        "title": "Install & train",
+        "body": "The system goes onto the server, starting data is moved over and users are trained."
+      },
+      {
+        "title": "Support",
+        "body": "Ticketed helpdesk, security updates and continued development."
+      }
+    ],
+    "sectorsLabel": "Sectors we serve",
+    "sectorsTitle": "One approach, many sectors",
+    "sectors": [
+      {
+        "title": "Healthcare",
+        "body": "Hospital information systems, clinic systems, hospital finance and staff attendance."
+      },
+      {
+        "title": "Education",
+        "body": "SWICAT — CAT simulation and question banks for civil-service and competency exams."
+      },
+      {
+        "title": "Retail & F&B",
+        "body": "Shop cashiers and table ordering for cafés, with reporting."
+      },
+      {
+        "title": "Distribution & Nutrition",
+        "body": "Smart SPPG for distributors and nutrition-service units."
+      },
+      {
+        "title": "Operations",
+        "body": "Stock and asset inventory, plus a ticketed helpdesk for client support."
+      }
+    ],
+    "stackLabel": "Technology we use"
+  },
   "work": {
     "label": "Work",
     "title": "Selected projects",
@@ -166,24 +357,24 @@
     "label": "By the numbers",
     "items": [
       {
-        "value": 120,
-        "suffix": "+",
-        "label": "Projects delivered"
+        "value": 13,
+        "suffix": "",
+        "label": "Applications built"
       },
       {
-        "value": 45,
-        "suffix": "+",
-        "label": "Active clients"
+        "value": 5,
+        "suffix": "",
+        "label": "Clients"
       },
       {
-        "value": 8,
-        "suffix": " yrs",
-        "label": "Experience"
+        "value": 4,
+        "suffix": "",
+        "label": "Hospitals & clinics"
       },
       {
-        "value": 99,
-        "suffix": "%",
-        "label": "Service uptime"
+        "value": 2024,
+        "suffix": "",
+        "label": "Serving since"
       }
     ]
   },
@@ -196,13 +387,10 @@
     "button": "Start a conversation"
   },
   "footer": {
-    "address": "Office address to follow",
+    "address": "Jl. Selong Permai 2 Blok H/2, Kab. Sampang, Jawa Timur 69216",
     "localTime": "Local time",
     "rights": "All rights reserved.",
     "social": "Social",
     "sitemap": "Pages"
-  },
-  "placeholder": {
-    "notice": "Sample content — to be replaced with official SWI material."
   }
 }

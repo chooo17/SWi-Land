@@ -1,14 +1,7 @@
+import Image from "next/image";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import Marquee from "@/components/motion/Marquee";
-
-const PLACEHOLDER = [
-  "KLIEN SATU",
-  "KLIEN DUA",
-  "KLIEN TIGA",
-  "KLIEN EMPAT",
-  "KLIEN LIMA",
-  "KLIEN ENAM",
-];
+import { CLIENTS } from "@/data/clients";
 
 export default function Clients({ t }: { t: Dictionary }) {
   return (
@@ -17,15 +10,24 @@ export default function Clients({ t }: { t: Dictionary }) {
         <p data-reveal="div" className="t-meta text-muted">{t.clients.label}</p>
       </div>
 
-      {/* Logo slot — replace each span with an <Image> when the client
-          marks arrive. The marquee measures its track, so nothing else changes. */}
+      {/* The marquee measures its own track, so the row can hold any mix of
+          marks and plain names. */}
       <Marquee className="mt-8" speed={55}>
-        {PLACEHOLDER.map((name, i) => (
+        {CLIENTS.map((client) => (
           <span
-            key={`${name}-${i}`}
-            className="t-h2 mx-[clamp(1.5rem,3vw,3rem)] whitespace-nowrap opacity-25"
+            key={client.name}
+            className="mx-[clamp(1.5rem,3vw,3rem)] flex items-center gap-[clamp(0.75rem,1.2vw,1.25rem)] whitespace-nowrap"
           >
-            {name}
+            {client.logo ? (
+              <Image
+                src={client.logo}
+                alt=""
+                aria-hidden
+                className="h-[clamp(2.5rem,4.5vw,4rem)] w-auto"
+                sizes="128px"
+              />
+            ) : null}
+            <span className="t-h2 opacity-80">{client.name}</span>
           </span>
         ))}
       </Marquee>

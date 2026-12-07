@@ -1,8 +1,15 @@
 import { isLocale, defaultLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import PageHeader from "@/components/layout/PageHeader";
-import OrbitTiles from "@/components/motion/OrbitTiles";
 import SectionMorph from "@/components/motion/SectionMorph";
+import { AboutStory, AboutPrinciples, AboutProcess, AboutSectors } from "@/components/sections/About";
+import Stats from "@/components/sections/Stats";
+import Clients from "@/components/sections/Clients";
+import CTA from "@/components/sections/CTA";
+
+const BG = "var(--bg)";
+const SURFACE = "var(--surface)";
+const BLUE = "var(--color-brand-blue)";
 
 export default async function AboutPage({
   params,
@@ -15,27 +22,28 @@ export default async function AboutPage({
 
   return (
     <>
-      <PageHeader
-        label={t.nav.about}
-        title={locale === "id" ? "Tentang kami" : "About us"}
-        intro={t.placeholder.notice}
-      />
+      <PageHeader label={t.nav.about} title={t.about.title} intro={t.about.intro} />
+      <SectionMorph topColor={BG} bottomColor={SURFACE} />
 
-      <SectionMorph topColor="var(--bg)" bottomColor="var(--surface)" />
+      <AboutStory t={t} />
+      <SectionMorph topColor={SURFACE} bottomColor={BG} reverse />
 
-      <section className="relative z-10 bg-[var(--surface)] pb-[clamp(3rem,9svh,7rem)]">
-        <div className="shell">
-          <p data-sticky-meta data-reveal="div" className="t-meta text-muted">
-            {t.services.label}
-          </p>
-        </div>
-        <OrbitTiles
-          className="mt-10"
-          items={t.services.items.map((item) => ({ title: item.title, meta: item.no }))}
-        />
-      </section>
+      <AboutPrinciples t={t} />
+      <SectionMorph topColor={BG} bottomColor={BLUE} curveDepth={110} height={180} />
 
-      <SectionMorph topColor="var(--surface)" bottomColor="var(--bg)" reverse />
+      <AboutProcess t={t} />
+      <SectionMorph topColor={BLUE} bottomColor={SURFACE} curveDepth={110} height={180} reverse />
+
+      <AboutSectors t={t} />
+      <SectionMorph topColor={SURFACE} bottomColor={BLUE} curveDepth={110} height={180} />
+
+      <Stats t={t} />
+      <SectionMorph topColor={BLUE} bottomColor={SURFACE} curveDepth={110} height={180} reverse />
+
+      <Clients t={t} />
+      <SectionMorph topColor={SURFACE} bottomColor={BG} />
+
+      <CTA t={t} locale={locale} />
     </>
   );
 }

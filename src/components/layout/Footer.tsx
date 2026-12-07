@@ -3,9 +3,11 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import LocalTime from "@/components/motion/LocalTime";
 import LinkRoll from "@/components/motion/LinkRoll";
-import LogoMorph from "@/components/motion/LogoMorph";
+import Image from "next/image";
+import swiLogo from "@/assets/brand/swi-logo.png";
 import SectionMorph from "@/components/motion/SectionMorph";
 import FooterMark from "@/components/motion/FooterMark";
+import { SOCIAL_LINKS } from "@/data/contact";
 
 export default function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   const year = new Date().getFullYear();
@@ -33,7 +35,16 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
       <div className="shell py-[clamp(3rem,7vw,7rem)]">
         <div className="grid-12">
           <div data-reveal="div" className="col-span-12 md:col-span-5">
-            <LogoMorph className="mb-8 h-16 text-[var(--color-brand-orange)]" />
+            {/* On a cream card: the wordmark is navy and would sink into the
+                blue footer. */}
+            <div className="mb-8 inline-block rounded-2xl bg-[var(--color-brand-cream)] p-4">
+              <Image
+                src={swiLogo}
+                alt="Logo PT Solution Web Infotech"
+                className="h-24 w-auto"
+                sizes="96px"
+              />
+            </div>
             <p className="t-meta opacity-50">{t.footer.localTime}</p>
             <p className="t-h3 mt-2">
               <LocalTime locale={locale} />
@@ -60,9 +71,17 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
           <div data-reveal="div" data-delay="0.4" className="col-span-6 mt-10 md:col-span-4 md:mt-0">
             <p className="t-meta opacity-50">{t.footer.social}</p>
             <ul className="mt-4 space-y-2">
-              {["LinkedIn", "Instagram", "WhatsApp", "Email"].map((s) => (
-                <li key={s}>
-                  <span className="t-body cursor-default opacity-60">{s} —</span>
+              {SOCIAL_LINKS.map((s) => (
+                <li key={s.label} data-link-trigger>
+                  <a
+                    href={s.href}
+                    {...(s.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="t-body transition-colors hover:text-[var(--color-brand-orange)]"
+                  >
+                    <LinkRoll>{s.label}</LinkRoll>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -76,7 +95,8 @@ export default function Footer({ locale, t }: { locale: Locale; t: Dictionary })
         <p className="t-meta opacity-50">
           © {year} PT Solution Web Infotech. {t.footer.rights}
         </p>
-        <p className="t-meta opacity-50">{t.placeholder.notice}</p>
+        {/* The company's field, from the About facts ("Software berbasis web"). */}
+        <p className="t-meta opacity-50">{t.about.facts[0].value}</p>
       </div>
     </footer>
     </>

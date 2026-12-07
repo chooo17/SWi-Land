@@ -3,6 +3,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import PageHeader from "@/components/layout/PageHeader";
 import Services from "@/components/sections/Services";
 import SectionMorph from "@/components/motion/SectionMorph";
+import Integrations from "@/components/sections/Integrations";
 
 export default async function ServicesPage({
   params,
@@ -19,6 +20,7 @@ export default async function ServicesPage({
       <SectionMorph topColor="var(--bg)" bottomColor="var(--surface)" />
       <Services t={t} ground="var(--surface)" />
       <SectionMorph topColor="var(--surface)" bottomColor="var(--bg)" reverse />
+      <Integrations t={t} ground="var(--bg)" />
     </>
   );
 }
