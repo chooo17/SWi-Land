@@ -98,6 +98,17 @@ export default function RevealEngine() {
 
         const lines = split.lines as HTMLElement[];
 
+        // The line boxes only exist for the reveal. Left in place they freeze
+        // the wrap the page had at load, so after a resize or zoom the copy
+        // keeps breaking where the old width broke it. Back to plain text.
+        const done = () => {
+          const at = splits.indexOf(split);
+          if (at < 0) return;
+          splits.splice(at, 1);
+          split.revert();
+          settle(el);
+        };
+
         // Phones, or no SVG filter support: a plain fade, so the copy is never
         // left invisible and no filtered layers pile up.
         const fallback = () => {
@@ -106,7 +117,7 @@ export default function RevealEngine() {
             autoAlpha: 1,
             duration: MOTION.durL,
             ease: "Out",
-            onComplete: () => settle(el),
+            onComplete: done,
             scrollTrigger: { trigger: el, start: "top bottom", once: true },
           });
         };
@@ -136,7 +147,7 @@ export default function RevealEngine() {
                 autoAlpha: 1,
                 duration: MOTION.durL,
                 ease: "Out",
-                onComplete: () => settle(el),
+                onComplete: done,
               });
               return;
             }
@@ -146,7 +157,7 @@ export default function RevealEngine() {
               delay: readDelay(el),
               onComplete: () => {
                 lines.forEach(detachInk);
-                settle(el);
+                done();
               },
             });
 

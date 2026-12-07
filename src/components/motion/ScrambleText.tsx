@@ -16,9 +16,9 @@ import { DEFAULT_SCRAMBLE_CHARS, runScramble } from "@/lib/scramble";
  * 1. **Per-character width locking.** The Framer version defaults to a
  *    monospace font because it has to — swapping proportional glyphs every
  *    50ms re-measures the line on every tick and the layout jitters. Here each
- *    character is measured once and pinned to its final width, so a display-
- *    size headline in a proportional face stays perfectly still while its
- *    glyphs churn.
+ *    character is pinned to its final width for the length of the churn, so a
+ *    display-size headline in a proportional face stays perfectly still, and
+ *    released afterwards so the fluid type can still reflow.
  *
  * 2. **One frame loop, not seventeen timers.** The original schedules
  *    `duration / speed` separate `setTimeout`s. This drives off `gsap.ticker`,
@@ -109,38 +109,46 @@ export default function ScrambleText({
     el.textContent = "";
     el.appendChild(frag);
 
-    // Measure after the real glyphs are in the document, then pin. Done in one
-    // read pass followed by one write pass so the browser lays out twice, not
-    // once per character.
-    const widths = spans.map((s) => s.getBoundingClientRect().width);
-    spans.forEach((s, i) => {
-      s.style.width = `${widths[i]}px`;
-    });
-
     const pool = Array.from(chars);
+    let poolFor: string[][] = [];
 
-    // Each character may only be replaced by a glyph that FITS ITS BOX.
-    //
-    // Boxes are pinned to the final glyph's width, so dropping a wide `@` into
-    // the slot reserved for an `i` makes it spill over its neighbours and the
-    // headline turns into a pile of overlapping glyphs. Measuring the pool once
-    // and giving every slot its own shortlist keeps the churn inside its lane.
-    // (The Framer original sidesteps this by mandating a monospace face.)
-    const ruler = document.createElement("span");
-    ruler.style.cssText =
-      "position:absolute;visibility:hidden;white-space:pre;width:auto;pointer-events:none";
-    el.appendChild(ruler);
-    const poolWidths = pool.map((ch) => {
-      ruler.textContent = ch;
-      return ruler.getBoundingClientRect().width;
-    });
-    ruler.remove();
+    // Widths are pinned only WHILE the glyphs churn, and released the moment
+    // the text settles. The type is fluid (`vw`-based), so a width measured at
+    // load is wrong as soon as the window is resized or the page zoomed: pinned
+    // boxes that stay small while the glyphs grow pile the headline on top of
+    // itself. Measuring at the start of every run also means the real web
+    // font is in, not the fallback face that was showing at mount.
+    const pin = () => {
+      // One read pass, then one write pass, so the browser lays out twice
+      // rather than once per character.
+      const widths = spans.map((s) => s.getBoundingClientRect().width);
+      spans.forEach((s, i) => {
+        s.style.width = `${widths[i]}px`;
+      });
 
-    const narrowest = poolWidths.indexOf(Math.min(...poolWidths));
-    const poolFor = widths.map((w) => {
-      const fits = pool.filter((_, i) => poolWidths[i] <= w + 0.5);
-      return fits.length ? fits : [pool[narrowest]];
-    });
+      // Each character may only be replaced by a glyph that FITS ITS BOX.
+      // Dropping a wide `@` into the slot reserved for an `i` makes it spill
+      // over its neighbours, so every slot gets its own shortlist.
+      const ruler = document.createElement("span");
+      ruler.style.cssText =
+        "position:absolute;visibility:hidden;white-space:pre;width:auto;pointer-events:none";
+      el.appendChild(ruler);
+      const poolWidths = pool.map((ch) => {
+        ruler.textContent = ch;
+        return ruler.getBoundingClientRect().width;
+      });
+      ruler.remove();
+
+      const narrowest = poolWidths.indexOf(Math.min(...poolWidths));
+      poolFor = widths.map((w) => {
+        const fits = pool.filter((_, i) => poolWidths[i] <= w + 0.5);
+        return fits.length ? fits : [pool[narrowest]];
+      });
+    };
+
+    const unpin = () => {
+      spans.forEach((s) => (s.style.width = ""));
+    };
 
     // Every span is a real character now — spaces live in text nodes.
     const scrambleIndexes = spans.map((_, i) => i);
@@ -155,6 +163,7 @@ export default function ScrambleText({
       running = false;
       el.removeAttribute("data-scrambling");
       spans.forEach((s, i) => (s.textContent = finals[i]));
+      unpin();
     };
 
     const run = () => {
@@ -162,6 +171,7 @@ export default function ScrambleText({
       if (once && hasRun) return;
       running = true;
       hasRun = true;
+      pin();
       el.setAttribute("data-scrambling", "");
 
       cancel = runScramble({
@@ -191,10 +201,17 @@ export default function ScrambleText({
     const onEnter = () => run();
     if (hover) el.addEventListener("pointerenter", onEnter);
 
+    // A resize or zoom mid-churn invalidates the pinned widths: settle at once.
+    const onResize = () => {
+      if (running) stop();
+    };
+    window.addEventListener("resize", onResize);
+
     return () => {
       release();
       if (introTimer) clearTimeout(introTimer);
       if (hover) el.removeEventListener("pointerenter", onEnter);
+      window.removeEventListener("resize", onResize);
       stop();
       el.textContent = original;
     };
